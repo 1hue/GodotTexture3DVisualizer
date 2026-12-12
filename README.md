@@ -1,4 +1,4 @@
-![Godot Texture3D Visualizer](/assets/images/hero.png)
+![Godot Texture3D Visualizer](/assets/hero-sm.webp)
 
 # Godot Texture3D Visualizer
 
