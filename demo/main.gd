@@ -14,7 +14,9 @@ const COLOUR_RAMPS: Array[Gradient] = [
 	preload("res://demo/resources/gradient_01.tres"),
 ]
 const DRIFT_SPEED := 0.1
-const TURN_SPEED := 0.5
+const TURN_JITTER := 0.2
+const TURN_DAMPING := 0.5
+const MAX_TURN_RATE := 0.5
 const PlayIcon: Texture2D = preload("res://demo/icons/play.svg")
 const PauseIcon: Texture2D = preload("res://demo/icons/pause.svg")
 const BOX_SCALES: Array[Vector3] = [Vector3(5, 5, 5), Vector3(5, 0.5, 5)]
@@ -37,7 +39,8 @@ const BOX_SCALES: Array[Vector3] = [Vector3(5, 5, 5), Vector3(5, 0.5, 5)]
 @onready var debounce: Timer = %Debounce
 
 var drift_direction := Vector3.RIGHT
-var pending_edits := {}
+var turn_rate := Vector3.ZERO
+var pending_edits: Dictionary[Array, Variant] = {}
 
 var material: ShaderMaterial:
 	get:
@@ -74,13 +77,18 @@ func _process(delta: float) -> void:
 	if not animate.button_pressed:
 		return
 
-	var turn := Vector3(randfn(0.0, 1.0), randfn(0.0, 1.0), randfn(0.0, 1.0))
-	# Random walk based on square root of time
-	drift_direction = (drift_direction + turn * TURN_SPEED * sqrt(delta)).normalized()
+	_steer(delta)
 
 	var offset: Vector3 = (get_uniform(&"offset") + drift_direction * DRIFT_SPEED * delta).posmod(1.0)
 	material.set_shader_parameter(&"offset", offset)
 	show_offset(offset)
+
+
+func _steer(delta: float) -> void:
+	# Random walk based on square root of time
+	var jitter := Vector3(randfn(0.0, 1.0), randfn(0.0, 1.0), randfn(0.0, 1.0)) * TURN_JITTER * sqrt(delta)
+	turn_rate = (turn_rate * (1.0 - TURN_DAMPING * delta) + jitter).limit_length(MAX_TURN_RATE)
+	drift_direction = (drift_direction + turn_rate.cross(drift_direction) * delta).normalized()
 
 
 func _unhandled_input(event: InputEvent) -> void:
