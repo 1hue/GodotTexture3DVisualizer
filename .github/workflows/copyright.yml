@@ -1,0 +1,13 @@
+name: Copyright
+
+on: [push, pull_request]
+
+jobs:
+  copyright:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install reuse
+      - run: make copyright
+      - name: Fail on missing headers
+        run: git diff --exit-code
