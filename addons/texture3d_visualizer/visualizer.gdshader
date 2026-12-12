@@ -1,4 +1,6 @@
-// Copyright (c) 2025 1hue - MIT License
+// SPDX-FileCopyrightText: 2025, 2026 1hue
+// SPDX-License-Identifier: MIT
+
 shader_type spatial;
 render_mode unshaded, fog_disabled, shadows_disabled, blend_premul_alpha;
 

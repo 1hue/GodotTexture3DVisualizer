@@ -1,4 +1,6 @@
-# Copyright (c) 2025 1hue - MIT License
+# SPDX-FileCopyrightText: 2026 1hue
+# SPDX-License-Identifier: MIT
+
 class_name HelpButton
 extends Button
 
