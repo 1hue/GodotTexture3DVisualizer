@@ -115,7 +115,7 @@ void fragment() {
 	// Number of ray steps must go hand in hand with mipmaps. Reducing the number of steps by simply
 	// skipping over texels produces nonsensical results.
 	// Scenarios where performance is important should have mipmaps generated.
-	int raySteps = int(ceil(rayLength));
+	int raySteps = max(int(ceil(rayLength)), 2);
 	vec4 acc = vec4(0);
 	float transparency = 1.0;
 	
