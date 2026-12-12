@@ -1,4 +1,4 @@
-[gd_resource type="NoiseTexture3D" load_steps=3 format=3 uid="uid://dg53ka43bxcp8"]
+[gd_resource type="NoiseTexture3D" format=3 uid="uid://dg53ka43bxcp8"]
 
 [sub_resource type="Gradient" id="Gradient_n4w22"]
 offsets = PackedFloat32Array(0.056663334, 0.17582667, 0.31474838)

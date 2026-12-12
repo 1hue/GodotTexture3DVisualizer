@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bf5oxc0n30t8a"]
+[gd_scene format=3 uid="uid://bf5oxc0n30t8a"]
 
 [ext_resource type="Script" uid="uid://cr3hhwplxc130" path="res://demo/main.gd" id="1_h2yge"]
 [ext_resource type="Shader" uid="uid://bh4h4728r6bbu" path="res://addons/texture3d_visualizer/visualizer.gdshader" id="1_ig7tw"]
@@ -52,50 +52,50 @@ size = Vector3(5, 0.463, 5)
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_1bvp3"]
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=155646952]
 script = ExtResource("1_h2yge")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1307967352]
 environment = SubResource("Environment_h2yge")
 
-[node name="Cube" type="MeshInstance3D" parent="."]
+[node name="Cube" type="MeshInstance3D" parent="." unique_id=1936742225]
 unique_name_in_owner = true
 material_overlay = SubResource("ShaderMaterial_1bvp3")
 mesh = SubResource("BoxMesh_7dm0k")
 
-[node name="Cuboid" type="MeshInstance3D" parent="."]
+[node name="Cuboid" type="MeshInstance3D" parent="." unique_id=1297914220]
 unique_name_in_owner = true
 visible = false
 material_overlay = SubResource("ShaderMaterial_1bvp3")
 mesh = SubResource("BoxMesh_7a6vi")
 
-[node name="CameraPivot" type="Node3D" parent="."]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=305971898]
 unique_name_in_owner = true
 transform = Transform3D(-0.28523794, 0, -0.9583838, 0, 1, 0, 0.9583838, 0, -0.28523794, 0, 0, 0)
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1351834460]
 transform = Transform3D(1, 0, 0, 0, 0.9020888, 0.4315505, 0, -0.4315505, 0.9020888, 0, 4.7670045, 9.937099)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=975314663]
 offset_left = 24.0
 offset_top = 24.0
 offset_right = 64.0
 offset_bottom = 64.0
 
-[node name="Button0" type="Button" parent="VBoxContainer"]
+[node name="Button0" type="Button" parent="VBoxContainer" unique_id=1890723883]
 layout_mode = 2
 toggle_mode = true
 button_pressed = true
 button_group = SubResource("ButtonGroup_1bvp3")
 text = "Perlin Noise"
 
-[node name="Button1" type="Button" parent="VBoxContainer"]
+[node name="Button1" type="Button" parent="VBoxContainer" unique_id=1861687004]
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_1bvp3")
 text = "Simplex Noise"
 
-[node name="Button2" type="Button" parent="VBoxContainer"]
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=153944829]
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_1bvp3")

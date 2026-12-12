@@ -16,9 +16,6 @@ The texture is ingested as a `sampler3D` uniform and is sampled for each fragmen
 
 For the purposes of demonstration, a [`NoiseTexture3D`](https://docs.godotengine.org/en/stable/classes/class_noisetexture3d.html) is used.
 
-> [!NOTE]\
-> No generated code. No unnecessary and expensive matrix math or space reconstruction. Only clean, minimal code.
-
 <br />
 
 ## Features
@@ -62,6 +59,7 @@ For the purposes of demonstration, a [`NoiseTexture3D`](https://docs.godotengine
 5. Set your 3D texture as the "Tex" shader parameter.
 
 6. Ensure the "Model Size" shader parameter matches the mesh size.
+
 </details>
 <details>
 <summary><h3>As a plugin (optional)</h3></summary>
