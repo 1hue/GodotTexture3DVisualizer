@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dniq7dc630eps"]
+
+[ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://demo/resources/cellular_noise_texture_3d.tres" id="4_wrxtx"]
+[ext_resource type="PackedScene" path="res://demo/help_button.tscn" id="8_guwsh"]
+[ext_resource type="Texture2D" uid="uid://c6ucnwohdh6q0" path="res://demo/icons/warning.svg" id="9_h7zab"]
+[ext_resource type="PackedScene" path="res://demo/property_row.tscn" id="11_lnpp2"]
+[ext_resource type="Gradient" uid="uid://k0mvx6friwnc" path="res://demo/resources/gradient_02.tres" id="12_z02ba"]
+[ext_resource type="Gradient" path="res://demo/resources/gradient_03.tres" id="13_c3ovv"]
+[ext_resource type="Gradient" uid="uid://excxeju523ty" path="res://demo/resources/gradient_01.tres" id="14_qmmkn"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2uxyw"]
+gradient = ExtResource("12_z02ba")
+height = 16
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_9fr6f"]
+gradient = ExtResource("13_c3ovv")
+height = 16
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_piggw"]
+gradient = ExtResource("14_qmmkn")
+height = 16
+
+[node name="NoiseTexture3DSettings" type="VBoxContainer" unique_id=1491964695]
+theme_override_constants/separation = 16
+
+[node name="Resolution" type="VBoxContainer" parent="." unique_id=977894537]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="Resolution" unique_id=382122827]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Resolution/Header" unique_id=2117858623]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Resolution (width)"
+
+[node name="Warning" parent="Resolution/Header" unique_id=1866276600 instance=ExtResource("8_guwsh")]
+layout_mode = 2
+tooltip_text = "Noise generation cost scale is cubed, so tread carefully here - RGBA8 is 4B per texel:
+[ul]128px = 8MiB
+256px = 64MiB
+512px = 512MiB[/ul]"
+accessibility_name = "Resolution warning"
+button_mask = 0
+text = ""
+icon = ExtResource("9_h7zab")
+
+[node name="ResolutionOption" type="OptionButton" parent="Resolution" unique_id=281380450]
+unique_name_in_owner = true
+layout_mode = 2
+accessibility_name = "Resolution (width)"
+item_count = 5
+popup/item_0/text = "32px"
+popup/item_0/id = 32
+popup/item_1/text = "64px"
+popup/item_1/id = 64
+popup/item_2/text = "128px"
+popup/item_2/id = 128
+popup/item_3/text = "256px"
+popup/item_3/id = 256
+popup/item_4/text = "512px"
+popup/item_4/id = 512
+
+[node name="ColourRamp" type="VBoxContainer" parent="." unique_id=1607038878]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColourRamp" unique_id=807253952]
+layout_mode = 2
+text = "Colour ramp"
+
+[node name="ColourRampOption" type="OptionButton" parent="ColourRamp" unique_id=1606915587]
+unique_name_in_owner = true
+layout_mode = 2
+accessibility_name = "Colour ramp"
+item_count = 3
+popup/item_0/text = "Blue mint"
+popup/item_0/icon = SubResource("GradientTexture2D_2uxyw")
+popup/item_0/id = 0
+popup/item_1/text = "Sky blue"
+popup/item_1/icon = SubResource("GradientTexture2D_9fr6f")
+popup/item_1/id = 1
+popup/item_2/text = "Blue green"
+popup/item_2/icon = SubResource("GradientTexture2D_piggw")
+popup/item_2/id = 2
+
+[node name="TextureProperties" type="VBoxContainer" parent="." unique_id=775443791]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Seamless" parent="TextureProperties" unique_id=2088578258 instance=ExtResource("11_lnpp2")]
+layout_mode = 2
+resource = ExtResource("4_wrxtx")
+property = "seamless"
+
+[node name="Invert" parent="TextureProperties" unique_id=999458246 instance=ExtResource("11_lnpp2")]
+layout_mode = 2
+resource = ExtResource("4_wrxtx")
+property = "invert"
+
+[node name="Normalize" parent="TextureProperties" unique_id=1204208640 instance=ExtResource("11_lnpp2")]
+layout_mode = 2
+resource = ExtResource("4_wrxtx")
+property = "normalize"
+
+[node name="SeamlessBlendSkirt" parent="TextureProperties" unique_id=860143469 instance=ExtResource("11_lnpp2")]
+layout_mode = 2
+resource = ExtResource("4_wrxtx")
+property = "seamless_blend_skirt"

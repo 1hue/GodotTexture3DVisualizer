@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="HelpTooltip" type="RichTextLabel"]
+custom_minimum_size = Vector2(360, 0)
+bbcode_enabled = true
+fit_content = true

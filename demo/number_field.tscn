@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://demo/number_field.gd" id="1_zlfaa"]
+
+[node name="NumberField" type="Range"]
+script = ExtResource("1_zlfaa")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+theme_override_constants/separation = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SpinBox" type="SpinBox" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+scrollable = false

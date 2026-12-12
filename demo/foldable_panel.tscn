@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://demo/foldable_panel.gd" id="1_0i8io"]
+[ext_resource type="StyleBox" uid="uid://b6ytt7mjsi3nu" path="res://demo/resources/panel_base.tres" id="2_rjykk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jegdn"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 0.8901961)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ll9wb"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.18, 0.18, 0.18, 0.8901961)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnrk3"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.18, 0.18, 0.18, 0.8901961)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_08mdj"]
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 0.8901961)
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="FoldablePanel" type="FoldableContainer"]
+size_flags_horizontal = 0
+size_flags_vertical = 3
+mouse_force_pass_scroll_events = false
+theme_override_styles/title_panel = SubResource("StyleBoxFlat_jegdn")
+theme_override_styles/title_hover_panel = SubResource("StyleBoxFlat_ll9wb")
+theme_override_styles/title_collapsed_panel = ExtResource("2_rjykk")
+theme_override_styles/title_collapsed_hover_panel = SubResource("StyleBoxFlat_lnrk3")
+theme_override_styles/panel = SubResource("StyleBoxFlat_08mdj")
+script = ExtResource("1_0i8io")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Scroll"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16

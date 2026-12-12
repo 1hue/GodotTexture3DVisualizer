@@ -1,0 +1,144 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://demo/number_field.tscn" id="1_xnrhx"]
+
+[node name="SceneSettings" type="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Shape" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Shape"]
+layout_mode = 2
+text = "Shape"
+
+[node name="ShapeOption" type="OptionButton" parent="Shape"]
+layout_mode = 2
+accessibility_name = "Shape"
+selected = 0
+item_count = 2
+popup/item_0/text = "Cube"
+popup/item_0/id = 0
+popup/item_1/text = "Cuboid"
+popup/item_1/id = 1
+
+[node name="LodBias" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LodBias"]
+layout_mode = 2
+text = "LOD bias"
+
+[node name="LodBiasField" parent="LodBias" instance=ExtResource("1_xnrhx")]
+unique_name_in_owner = true
+layout_mode = 2
+label = "LOD bias"
+min_value = -1.0
+max_value = 1.0
+step = 0.01
+
+[node name="AlphaThickness" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="AlphaThickness"]
+layout_mode = 2
+text = "Alpha thickness"
+
+[node name="AlphaThicknessField" parent="AlphaThickness" instance=ExtResource("1_xnrhx")]
+unique_name_in_owner = true
+layout_mode = 2
+label = "Alpha thickness"
+min_value = 0.001
+max_value = 1.0
+step = 0.001
+value = 0.04
+exp_edit = true
+
+[node name="FieldOfView" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FieldOfView"]
+layout_mode = 2
+text = "Camera field of view (°)"
+
+[node name="FieldOfViewField" parent="FieldOfView" instance=ExtResource("1_xnrhx")]
+unique_name_in_owner = true
+layout_mode = 2
+label = "Camera field of view"
+min_value = 1.0
+max_value = 179.0
+value = 75.0
+
+[node name="AxisOrder" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="AxisOrder"]
+layout_mode = 2
+text = "Axis order"
+
+[node name="AxisOrderOption" type="OptionButton" parent="AxisOrder"]
+unique_name_in_owner = true
+layout_mode = 2
+accessibility_name = "Axis order"
+selected = 0
+item_count = 6
+popup/item_0/text = "XYZ"
+popup/item_0/id = 0
+popup/item_1/text = "XZY"
+popup/item_1/id = 1
+popup/item_2/text = "YXZ"
+popup/item_2/id = 2
+popup/item_3/text = "YZX"
+popup/item_3/id = 3
+popup/item_4/text = "ZXY"
+popup/item_4/id = 4
+popup/item_5/text = "ZYX"
+popup/item_5/id = 5
+
+[node name="Wireframe" type="CheckBox" parent="."]
+layout_mode = 2
+accessibility_name = "Wireframe toggle"
+button_pressed = true
+text = "Wireframe"
+
+[node name="Offset" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Offset"]
+layout_mode = 2
+text = "Offset"
+
+[node name="OffsetValues" type="HBoxContainer" parent="Offset"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="X" type="SpinBox" parent="Offset/OffsetValues"]
+layout_mode = 2
+accessibility_name = "Offset X"
+max_value = 1.0
+step = 0.01
+allow_greater = true
+allow_lesser = true
+
+[node name="Y" type="SpinBox" parent="Offset/OffsetValues"]
+layout_mode = 2
+accessibility_name = "Offset Y"
+max_value = 1.0
+step = 0.01
+allow_greater = true
+allow_lesser = true
+
+[node name="Z" type="SpinBox" parent="Offset/OffsetValues"]
+layout_mode = 2
+accessibility_name = "Offset Z"
+max_value = 1.0
+step = 0.01
+allow_greater = true
+allow_lesser = true

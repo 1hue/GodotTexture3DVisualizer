@@ -1,0 +1,27 @@
+# Copyright (c) 2025 1hue - MIT License
+@tool
+class_name NumberField
+extends Range
+
+@export var label: String:
+	set(value):
+		label = value
+		if is_node_ready():
+			spin_box.accessibility_name = label
+			slider.accessibility_name = label + " slider"
+
+@onready var layout: Container = $Layout
+@onready var spin_box: SpinBox = %SpinBox
+@onready var slider: HSlider = %HSlider
+
+
+func _ready() -> void:
+	share(spin_box)
+	share(slider)
+	layout.minimum_size_changed.connect(update_minimum_size)
+	update_minimum_size()
+	label = label
+
+
+func _get_minimum_size() -> Vector2:
+	return layout.get_combined_minimum_size() if is_node_ready() else Vector2.ZERO

@@ -31,37 +31,31 @@ shader_parameter/wireframe_color = Color(0.076499976, 0.85, 0.5534918, 1)
 render_priority = 0
 shader = ExtResource("3_kem5a")
 shader_parameter/tex = ExtResource("4_gxmxl")
-shader_parameter/model_size = Vector3(5, 5, 5)
 shader_parameter/translation = 0
 shader_parameter/lod_bias = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 material = SubResource("ShaderMaterial_h2yge")
-size = Vector3(5, 5, 5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kem5a"]
 render_priority = 0
 shader = ExtResource("3_kem5a")
 shader_parameter/tex = ExtResource("5_6bw2v")
-shader_parameter/model_size = Vector3(5, 5, 5)
 shader_parameter/translation = 0
 shader_parameter/lod_bias = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_gxmxl"]
 material = SubResource("ShaderMaterial_kem5a")
-size = Vector3(5, 5, 5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gdsc3"]
 render_priority = 0
 shader = ExtResource("3_kem5a")
 shader_parameter/tex = ExtResource("6_kem5a")
-shader_parameter/model_size = Vector3(5, 5, 5)
 shader_parameter/translation = 0
 shader_parameter/lod_bias = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_svejp"]
 material = SubResource("ShaderMaterial_gdsc3")
-size = Vector3(5, 5, 5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0ry3p"]
 size = Vector3(20, 10, 0.5)
@@ -72,17 +66,17 @@ size = Vector3(20, 10, 0.5)
 environment = SubResource("Environment_h2yge")
 
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=1830767633]
-transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, 0, 0)
+transform = Transform3D(3.5355335, 0, 3.5355335, 0, 5, 0, -3.5355335, 0, 3.5355335, 0, 0, 0)
 material_overlay = SubResource("ShaderMaterial_1bvp3")
 mesh = SubResource("BoxMesh_7dm0k")
 
 [node name="Cube2" type="MeshInstance3D" parent="." unique_id=498118980]
-transform = Transform3D(0.49999994, 0, 0.86602527, 0, 1, 0, -0.86602527, 0, 0.49999994, -9, 0, 1.7064352)
+transform = Transform3D(2.4999997, 0, 4.3301263, 0, 5, 0, -4.3301263, 0, 2.4999997, -9, 0, 1.7064352)
 material_overlay = SubResource("ShaderMaterial_1bvp3")
 mesh = SubResource("BoxMesh_gxmxl")
 
 [node name="Cube3" type="MeshInstance3D" parent="." unique_id=443806478]
-transform = Transform3D(0.86602527, 0, 0.49999994, 0, 1, 0, -0.49999994, 0, 0.86602527, 9, 0, 1.7098641)
+transform = Transform3D(4.3301263, 0, 2.4999997, 0, 5, 0, -2.4999997, 0, 4.3301263, 9, 0, 1.7098641)
 material_overlay = SubResource("ShaderMaterial_1bvp3")
 mesh = SubResource("BoxMesh_svejp")
 

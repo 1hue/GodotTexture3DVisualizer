@@ -27,7 +27,7 @@ var material: ShaderMaterial:
 func _ready() -> void:
 	if not mesh:
 		mesh = BoxMesh.new()
-		mesh.size = Vector3(5,5,5)
+		scale = Vector3(5, 5, 5)
 
 	if not material_override:
 		_create_material()

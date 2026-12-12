@@ -14,7 +14,6 @@ const MAX_ZOOM := 10.0
 
 var is_dragging := false
 var is_paused := false
-var last_mouse_pos := Vector2.ZERO
 var yaw := 0.0
 var pitch := 0.0
 var target_yaw := 0.0
@@ -46,15 +45,11 @@ func _unhandled_input(event):
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
 				is_dragging = event.is_pressed()
-				if is_dragging:
-					last_mouse_pos = event.position
 			MOUSE_BUTTON_WHEEL_UP when event.is_pressed():
 				target_zoom *= ZOOM_STEP
 			MOUSE_BUTTON_WHEEL_DOWN when event.is_pressed():
 				target_zoom = min(target_zoom / ZOOM_STEP, MAX_ZOOM)
 
 	elif event is InputEventMouseMotion and is_dragging:
-		var delta: Vector2 = event.position - last_mouse_pos
-		last_mouse_pos = event.position
-		target_yaw -= delta.x * SENSITIVITY
-		target_pitch = clamp(target_pitch - delta.y * SENSITIVITY, -MAX_PITCH, MAX_PITCH)
+		target_yaw -= event.relative.x * SENSITIVITY
+		target_pitch = clamp(target_pitch - event.relative.y * SENSITIVITY, -MAX_PITCH, MAX_PITCH)
