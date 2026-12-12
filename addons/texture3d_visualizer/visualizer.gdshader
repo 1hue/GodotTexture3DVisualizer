@@ -123,7 +123,7 @@ void fragment() {
 	float stepLength = rayLength / float(raySteps - 1) * float(textureSize(tex, 0).x) / lodSize.x;
 	vec4 acc = vec4(0);
 	float transparency = 1.0;
-	
+
 	for (int i = 0; i < raySteps; i++) {
 		float rayProgress = float(i) / float(raySteps - 1);
 		vec3 coord = swizzle(mix(UVW, exitUVW, rayProgress));
@@ -135,13 +135,13 @@ void fragment() {
 		acc.rgb += sample.rgb * opacity * transparency;
 		acc.a += opacity * transparency;
 		transparency *= 1.0 - opacity;
-		
+
 		if (transparency <= 1e-5) {
 			// Stop raymarching if fragment has accummulated full opacity
 			break;
 		}
 	}
-		
+
 	ALBEDO = acc.rgb;
 	ALPHA = acc.a;
 }
