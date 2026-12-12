@@ -1,24 +1,41 @@
 # SPDX-FileCopyrightText: 2025, 2026 1hue
 # SPDX-License-Identifier: MIT
 
-## Box rendering a [Texture3D] with [code]visualizer.gdshader[/code], starting with default noise
-## and a wireframe overlay
 @tool
 extends MeshInstance3D
 class_name Texture3DVisualizer
+## Basic helper for [code]visualizer.gdshader[/code]
+##
+## Use as a starting point for lots of nodes with different variations of noise.
 
-const DefaultMaterial: ShaderMaterial = preload("res://addons/texture3d_visualizer/default_material.tres")
-const WireframeMaterial: ShaderMaterial = preload("res://addons/texture3d_visualizer/wireframe_material.tres")
+const DefaultMaterial: ShaderMaterial = preload("res://addons/texture3d_visualizer/resources/default_material.tres")
+
+const DEFAULTS: Dictionary[StringName, Variant] = {
+	&"mesh": preload("res://addons/texture3d_visualizer/resources/box_mesh.tres"),
+	&"material_overlay": preload("res://addons/texture3d_visualizer/resources/wireframe_material.tres"),
+	&"cast_shadow": GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
+	# Scale to 5m3
+	&"transform": Transform3D(Vector3(5, 0, 0), Vector3(0, 5, 0), Vector3(0, 0, 5), Vector3.ZERO),
+}
 
 
-# New nodes only - saved scenes keep material_override, so a cleared overlay stays cleared
+func _init() -> void:
+	for property in DEFAULTS:
+		set(property, DEFAULTS[property])
+
+
 func _ready() -> void:
 	if material_override:
 		return
 
-	if not mesh:
-		mesh = BoxMesh.new()
-		scale = Vector3(5, 5, 5)
-
+	# `instance uniform` in the shader wouldn't support texture samplers,
+	# so just duplicate the material to allow each node to be unique
 	material_override = DefaultMaterial.duplicate()
-	material_overlay = WireframeMaterial
+
+
+func _property_can_revert(property: StringName) -> bool:
+	return property in DEFAULTS
+
+
+func _property_get_revert(property: StringName) -> Variant:
+	return DEFAULTS.get(property)

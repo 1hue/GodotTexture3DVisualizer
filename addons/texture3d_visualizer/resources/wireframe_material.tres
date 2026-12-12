@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://wdu5t7jxdsp6"]
+
+[ext_resource type="Shader" uid="uid://5pro0ijy13j4" path="res://addons/texture3d_visualizer/wireframe.gdshader" id="1_p7c2m"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_p7c2m")
+shader_parameter/enabled = true

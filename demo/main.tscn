@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cr3hhwplxc130" path="res://demo/main.gd" id="1_h2yge"]
 [ext_resource type="Shader" uid="uid://bh4h4728r6bbu" path="res://addons/texture3d_visualizer/visualizer.gdshader" id="1_ig7tw"]
-[ext_resource type="Shader" uid="uid://5pro0ijy13j4" path="res://addons/texture3d_visualizer/wireframe.gdshader" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://desvyjo6ktybc" path="res://demo/camera_orbit.gd" id="2_og208"]
+[ext_resource type="Material" uid="uid://wdu5t7jxdsp6" path="res://addons/texture3d_visualizer/resources/wireframe_material.tres" id="4_f8mb2"]
 [ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://demo/resources/cellular_noise_texture_3d.tres" id="4_wrxtx"]
+[ext_resource type="BoxMesh" path="res://addons/texture3d_visualizer/resources/box_mesh.tres" id="5_f8mb2"]
+[ext_resource type="Script" uid="uid://brrj5rwdl44ey" path="res://addons/texture3d_visualizer/texture3d_visualizer.gd" id="5_ykfgg"]
 [ext_resource type="Texture2D" uid="uid://1lncdkj0i16o" path="res://demo/icons/pause.svg" id="6_s263n"]
 [ext_resource type="Texture2D" uid="uid://m2fech43nkph" path="res://demo/icons/reset.svg" id="7_zlngv"]
 [ext_resource type="PackedScene" path="res://demo/help_button.tscn" id="8_w8g2k"]
@@ -28,7 +30,7 @@ background_mode = 2
 sky = SubResource("Sky_0xm2m")
 tonemap_mode = 2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4bnku"]
 render_priority = 0
 shader = ExtResource("1_ig7tw")
 shader_parameter/tex = ExtResource("4_wrxtx")
@@ -36,14 +38,6 @@ shader_parameter/offset = Vector3(0, 0, 0)
 shader_parameter/translation = 0
 shader_parameter/lod_bias = 0.0
 shader_parameter/alpha_thickness = 0.04
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1bvp3"]
-render_priority = 0
-shader = ExtResource("2_1bvp3")
-shader_parameter/wireframe = true
-shader_parameter/wireframe_color = Color(0.06666667, 0.8509804, 0.8117647, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 
 [sub_resource type="FoldableGroup" id="FoldableGroup_2i1d2"]
 resource_local_to_scene = false
@@ -63,12 +57,15 @@ script = ExtResource("1_h2yge")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1307967352]
 environment = SubResource("Environment_h2yge")
 
-[node name="Box" type="MeshInstance3D" parent="." unique_id=1936742225]
+[node name="Box" type="MeshInstance3D" parent="." unique_id=572450824]
 unique_name_in_owner = true
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
-material_override = SubResource("ShaderMaterial_h2yge")
-material_overlay = SubResource("ShaderMaterial_1bvp3")
-mesh = SubResource("BoxMesh_7dm0k")
+material_override = SubResource("ShaderMaterial_4bnku")
+material_overlay = ExtResource("4_f8mb2")
+cast_shadow = 0
+mesh = ExtResource("5_f8mb2")
+script = ExtResource("5_ykfgg")
+metadata/_custom_type_script = "uid://brrj5rwdl44ey"
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=305971898]
 unique_name_in_owner = true

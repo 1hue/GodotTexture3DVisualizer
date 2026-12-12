@@ -1,0 +1,18 @@
+[gd_resource type="NoiseTexture3D" format=3 uid="uid://peefstxe7oqk"]
+
+[sub_resource type="Gradient" id="Gradient_7ld67"]
+offsets = PackedFloat32Array(0.056663334, 0.24550231, 0.41994938)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_h6get"]
+noise_type = 0
+frequency = 0.0181
+cellular_distance_function = 1
+cellular_return_type = 6
+domain_warp_enabled = true
+
+[resource]
+noise = SubResource("FastNoiseLite_h6get")
+color_ramp = SubResource("Gradient_7ld67")
+seamless = true
+seamless_blend_skirt = 0.5
