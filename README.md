@@ -1,4 +1,4 @@
-![Godot Texture3D Visualizer](/assets/hero-sm.webp)
+![Godot Texture3D Visualizer](/assets/images/hero-sm.webp)
 
 # Godot Texture3D Visualizer
 
@@ -69,9 +69,9 @@ A basic helper node that sets up the shader is included as a Godot plugin.
 
 2. Add a `Texture3DVisualizer` node to your scene.
 
-3. Set the Texture parameter.
+3. Set your texture as the `tex` shader parameter in Material Override.
 
-This will simply create a BoxMesh with a Material Override and pass the texture to the shader.
+The node starts as a BoxMesh showing a default noise texture with a wireframe Material Overlay.
 
 </details>
 

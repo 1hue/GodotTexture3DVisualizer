@@ -13,8 +13,9 @@ config_version=5
 config/name="Texture3D Visualizer"
 run/main_scene="uid://bf5oxc0n30t8a"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-boot_splash/bg_color=Color(0.05882353, 0.07450981, 0.105882354, 1)
-boot_splash/image="uid://dukmkftjyhfbn"
+boot_splash/bg_color=Color(0.047058824, 0.07058824, 0.078431375, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="uid://b0jo1asl1odds"
 config/icon="uid://cmwxjrremqiav"
 
 [display]
