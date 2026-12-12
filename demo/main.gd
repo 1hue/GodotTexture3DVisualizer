@@ -17,7 +17,7 @@ const DRIFT_SPEED := 0.1
 const TURN_SPEED := 0.5
 const PlayIcon: Texture2D = preload("res://demo/icons/play.svg")
 const PauseIcon: Texture2D = preload("res://demo/icons/pause.svg")
-const SHAPE_SIZES: Array[Vector3] = [Vector3(5, 5, 5), Vector3(5, 0.463, 5)]
+const BOX_SCALES: Array[Vector3] = [Vector3(5, 5, 5), Vector3(5, 0.5, 5)]
 
 @onready var box: MeshInstance3D = %Box
 @onready var camera_pivot: CameraOrbit = %CameraPivot
@@ -186,7 +186,7 @@ func _on_play_pause_toggled(toggled_on: bool) -> void:
 
 func _on_shape_item_selected(index: int) -> void:
 	apply_pending_edits()
-	box.scale = SHAPE_SIZES[index]
+	box.scale = BOX_SCALES[index]
 	fit_texture_to_box()
 
 
