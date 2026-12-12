@@ -7,9 +7,6 @@ uniform sampler3D tex : source_color, hint_default_black, repeat_enable, filter_
 /** Texture offset (UVW) for animation */
 uniform vec3 offset;
 
-/** The size (m³) of the cube mesh. Must be set manually, cannot be inferred. */
-uniform vec3 model_size = vec3(5, 5, 5);
-
 /**
  * Rotation of texture XYZ in model space.
  * For example, texture Z-depth might need to correspond to world Y, in which case selecting option [code]XZY[/code] swizzles the components XYZ -> XZY.
@@ -58,14 +55,12 @@ float intersectBox(vec3 rayOrigin, vec3 rayDir, vec3 size) {
 }
 
 int getLod() {
-	#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 	return 0;
-	#else
+#else
 	int levelCount = textureQueryLevels(tex);
-	return lod_bias < 0.0
-		? 0
-		: int(floor(mix(0.0, float(levelCount - 1), lod_bias)));
-	#endif
+	return lod_bias < 0.0 ? 0 : int(floor(mix(0.0, float(levelCount - 1), lod_bias)));
+#endif
 }
 
 vec3 getTextureLodSize(int lod) {
@@ -80,7 +75,7 @@ vec3 getTextureLodSize(int lod) {
 }
 
 vec3 swizzle(in vec3 coord) {
-	switch(translation) {
+	switch (translation) {
 		case 1:
 			return coord.xzy;
 		case 2:
@@ -101,19 +96,19 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 UVW = modelCoord / model_size + 0.5;
+	// Underlying mesh must be a 1m3 cube, but can be scaled
+	vec3 UVW = modelCoord + 0.5;
 
 	// For this fragment, the direction of raymarching is opposite of VIEW
 	vec4 rayDirWorld = INV_VIEW_MATRIX * vec4(-VIEW, 0); // View space to world space
 	vec4 rayDirModel = inverse(MODEL_MATRIX) * rayDirWorld; // World space to model space
-	vec3 rayDir = normalize(rayDirModel.xyz);
 
 	int lod = getLod();
 	vec3 lodSize = getTextureLodSize(lod);
 	vec3 texSize = swizzle(lodSize);
-	vec3 texelsPerMetre = texSize / model_size;
-	vec3 texCoord = modelCoord * texelsPerMetre;
-	vec3 texRayDir = rayDir * texelsPerMetre;
+	vec3 texCoord = modelCoord * texSize;
+	// Model space is inverse scale, so this spans texels per world metre
+	vec3 texRayDir = rayDirModel.xyz * texSize;
 	float texelsPerMetreAlongRay = length(texRayDir);
 	texRayDir /= texelsPerMetreAlongRay;
 
