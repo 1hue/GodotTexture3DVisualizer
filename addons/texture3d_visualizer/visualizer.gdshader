@@ -2,7 +2,7 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, shadows_disabled, blend_premul_alpha;
 
-uniform sampler3D tex : hint_default_black, repeat_disable, filter_linear_mipmap;
+uniform sampler3D tex : source_color, hint_default_black, repeat_disable, filter_linear_mipmap;
 
 /** The size (m³) of the cube mesh. Must be set manually, cannot be inferred. */
 uniform vec3 model_size = vec3(5, 5, 5);
