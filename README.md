@@ -141,8 +141,7 @@ Tested with:
 
 - Vulkan API
 - Compatibility/WebGL mode
-- Godot v4.5
-- Godot v4.4
+- Godot v4.8
 
 The wireframe/cube outline used for the demo works in Mobile/Forward+ only.
 

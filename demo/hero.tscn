@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bh2lkuymxinm8"]
 
-[ext_resource type="Script" uid="uid://cr3hhwplxc130" path="res://demo/main.gd" id="1_c6xj6"]
+[ext_resource type="Script" path="res://demo/camera_orbit.gd" id="1_c6xj6"]
 [ext_resource type="Shader" uid="uid://5pro0ijy13j4" path="res://addons/texture3d_visualizer/wireframe.gdshader" id="2_6bw2v"]
 [ext_resource type="Shader" uid="uid://bh4h4728r6bbu" path="res://addons/texture3d_visualizer/visualizer.gdshader" id="3_kem5a"]
 [ext_resource type="NoiseTexture3D" uid="uid://cd77sbvhmb5li" path="res://demo/resources/perlin_noise_texture_3d.tres" id="4_gxmxl"]
@@ -67,7 +67,6 @@ size = Vector3(5, 5, 5)
 size = Vector3(20, 10, 0.5)
 
 [node name="Hero" type="Node3D" unique_id=1294539542]
-script = ExtResource("1_c6xj6")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1953588850]
 environment = SubResource("Environment_h2yge")
@@ -89,6 +88,7 @@ mesh = SubResource("BoxMesh_svejp")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=716714078]
 unique_name_in_owner = true
+script = ExtResource("1_c6xj6")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=168028072]
 transform = Transform3D(1, 0, 0, 0, 0.9237727, 0.3829414, 0, -0.3829414, 0.9237727, 0, 5.493563, 17.693092)

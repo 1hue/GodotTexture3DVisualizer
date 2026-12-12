@@ -2,7 +2,10 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, shadows_disabled, blend_premul_alpha;
 
-uniform sampler3D tex : source_color, hint_default_black, repeat_disable, filter_linear_mipmap;
+uniform sampler3D tex : source_color, hint_default_black, repeat_enable, filter_linear_mipmap;
+
+/** Texture offset (UVW) for animation */
+uniform vec3 offset;
 
 /** The size (m³) of the cube mesh. Must be set manually, cannot be inferred. */
 uniform vec3 model_size = vec3(5, 5, 5);
@@ -26,6 +29,9 @@ uniform int translation : hint_enum("XYZ", "XZY", "YXZ", "YZX", "ZXY", "ZYX");
  * Diagonally the distance is greater (cube diagonal: ×1.73), hence, for those fragments, proportionally more ray marching steps are taken.
  */
 uniform float lod_bias : hint_range(-1.0, 1.0, 0.01) = 0.0;
+
+/** Thickness (m) that gives texel alpha - higher is more transparent */
+uniform float alpha_thickness : hint_range(0.001, 1.0, 0.001) = 0.04;
 
 varying vec3 modelCoord;
 
@@ -105,32 +111,36 @@ void fragment() {
 	int lod = getLod();
 	vec3 lodSize = getTextureLodSize(lod);
 	vec3 texSize = swizzle(lodSize);
-	vec3 texCoord = modelCoord * texSize / model_size;
+	vec3 texelsPerMetre = texSize / model_size;
+	vec3 texCoord = modelCoord * texelsPerMetre;
+	vec3 texRayDir = rayDir * texelsPerMetre;
+	float texelsPerMetreAlongRay = length(texRayDir);
+	texRayDir /= texelsPerMetreAlongRay;
 
 	// Length in texture coordinate space, e.g. 128 when perpendicular to the far surface of a 128x128 tex
-	float rayLength = intersectBox(texCoord, rayDir, texSize);
+	float rayLength = intersectBox(texCoord, texRayDir, texSize);
 	if (rayLength <= 0.0) {
 		discard;
 	}
 
-	vec3 exitTexCoord = texCoord + (rayLength * rayDir);
+	vec3 exitTexCoord = texCoord + (rayLength * texRayDir);
 	vec3 exitUVW = exitTexCoord / texSize + 0.5;
 
 	// Number of ray steps must go hand in hand with mipmaps. Reducing the number of steps by simply
 	// skipping over texels produces nonsensical results.
 	// Scenarios where performance is important should have mipmaps generated.
 	int raySteps = max(int(ceil(rayLength)), 2);
-	float stepLength = rayLength / float(raySteps - 1) * float(textureSize(tex, 0).x) / lodSize.x;
+	float stepLength = rayLength / float(raySteps - 1) / texelsPerMetreAlongRay;
 	vec4 acc = vec4(0);
 	float transparency = 1.0;
 
 	for (int i = 0; i < raySteps; i++) {
 		float rayProgress = float(i) / float(raySteps - 1);
-		vec3 coord = swizzle(mix(UVW, exitUVW, rayProgress));
+		vec3 coord = swizzle(mix(UVW, exitUVW, rayProgress)) + offset;
 
 		vec4 sample = textureLod(tex, coord, float(lod));
 
-		float opacity = 1.0 - pow(1.0 - sample.a, stepLength);
+		float opacity = 1.0 - pow(1.0 - sample.a, stepLength / alpha_thickness);
 
 		acc.rgb += sample.rgb * opacity * transparency;
 		acc.a += opacity * transparency;
