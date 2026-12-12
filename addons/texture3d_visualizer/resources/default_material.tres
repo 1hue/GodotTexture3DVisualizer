@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://b2g5g3s0ab8ec"]
 
 [ext_resource type="Shader" uid="uid://bh4h4728r6bbu" path="res://addons/texture3d_visualizer/visualizer.gdshader" id="1_k3v8q"]
-[ext_resource type="NoiseTexture3D" uid="uid://peefstxe7oqk" path="res://addons/texture3d_visualizer/resources/default_noise.tres" id="2_w5n1d"]
+[ext_resource type="NoiseTexture3D" uid="uid://peefstxe7oqk" path="res://addons/texture3d_visualizer/resources/default_noise_3d.tres" id="2_w5n1d"]
 
 [resource]
 render_priority = 0

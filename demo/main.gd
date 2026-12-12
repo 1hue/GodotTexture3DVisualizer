@@ -4,15 +4,17 @@
 extends Node3D
 
 const PRESETS: Array[String] = [
-	"res://demo/resources/perlin_noise_texture_3d.tres",
-	"res://demo/resources/simplex_noise_texture_3d.tres",
-	"res://demo/resources/cellular_noise_texture_3d.tres",
+	"res://addons/texture3d_visualizer/resources/perlin_noise_3d.tres",
+	"res://addons/texture3d_visualizer/resources/simplex_noise_3d.tres",
+	"res://addons/texture3d_visualizer/resources/cellular_noise_3d.tres",
 ]
+
 const COLOUR_RAMPS: Array[Gradient] = [
 	preload("res://demo/resources/gradient_02.tres"),
 	preload("res://demo/resources/gradient_03.tres"),
 	preload("res://demo/resources/gradient_01.tres"),
 ]
+
 const DRIFT_SPEED := 0.1
 const TURN_JITTER := 0.2
 const TURN_DAMPING := 0.5

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bh2lkuymxinm8"]
 
-[ext_resource type="Script" path="res://demo/camera_orbit.gd" id="1_c6xj6"]
+[ext_resource type="Script" uid="uid://desvyjo6ktybc" path="res://demo/camera_orbit.gd" id="1_c6xj6"]
 [ext_resource type="Shader" uid="uid://5pro0ijy13j4" path="res://addons/texture3d_visualizer/wireframe.gdshader" id="2_6bw2v"]
 [ext_resource type="Shader" uid="uid://bh4h4728r6bbu" path="res://addons/texture3d_visualizer/visualizer.gdshader" id="3_kem5a"]
-[ext_resource type="NoiseTexture3D" uid="uid://cd77sbvhmb5li" path="res://demo/resources/perlin_noise_texture_3d.tres" id="4_gxmxl"]
-[ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://demo/resources/cellular_noise_texture_3d.tres" id="5_6bw2v"]
-[ext_resource type="NoiseTexture3D" uid="uid://dg53ka43bxcp8" path="res://demo/resources/simplex_noise_texture_3d.tres" id="6_kem5a"]
+[ext_resource type="NoiseTexture3D" uid="uid://cd77sbvhmb5li" path="res://addons/texture3d_visualizer/resources/perlin_noise_3d.tres" id="4_gxmxl"]
+[ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://addons/texture3d_visualizer/resources/cellular_noise_3d.tres" id="5_6bw2v"]
+[ext_resource type="NoiseTexture3D" uid="uid://dg53ka43bxcp8" path="res://addons/texture3d_visualizer/resources/simplex_noise_3d.tres" id="6_kem5a"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r1f3e"]
 sky_top_color = Color(0.050980393, 0.06666667, 0.09019608, 1)
@@ -24,15 +24,16 @@ tonemap_mode = 2
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1bvp3"]
 render_priority = 0
 shader = ExtResource("2_6bw2v")
-shader_parameter/wireframe = true
-shader_parameter/wireframe_color = Color(0.076499976, 0.85, 0.5534918, 1)
+shader_parameter/enabled = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
 render_priority = 0
 shader = ExtResource("3_kem5a")
 shader_parameter/tex = ExtResource("4_gxmxl")
+shader_parameter/offset = Vector3(0, 0, 0)
 shader_parameter/translation = 0
 shader_parameter/lod_bias = 0.0
+shader_parameter/alpha_thickness = 0.04
 
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 material = SubResource("ShaderMaterial_h2yge")
@@ -41,8 +42,10 @@ material = SubResource("ShaderMaterial_h2yge")
 render_priority = 0
 shader = ExtResource("3_kem5a")
 shader_parameter/tex = ExtResource("5_6bw2v")
+shader_parameter/offset = Vector3(0, 0, 0)
 shader_parameter/translation = 0
 shader_parameter/lod_bias = 0.0
+shader_parameter/alpha_thickness = 0.04
 
 [sub_resource type="BoxMesh" id="BoxMesh_gxmxl"]
 material = SubResource("ShaderMaterial_kem5a")
@@ -51,8 +54,10 @@ material = SubResource("ShaderMaterial_kem5a")
 render_priority = 0
 shader = ExtResource("3_kem5a")
 shader_parameter/tex = ExtResource("6_kem5a")
+shader_parameter/offset = Vector3(0, 0, 0)
 shader_parameter/translation = 0
 shader_parameter/lod_bias = 0.0
+shader_parameter/alpha_thickness = 0.04
 
 [sub_resource type="BoxMesh" id="BoxMesh_svejp"]
 material = SubResource("ShaderMaterial_gdsc3")
@@ -66,17 +71,17 @@ size = Vector3(20, 10, 0.5)
 environment = SubResource("Environment_h2yge")
 
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=1830767633]
-transform = Transform3D(3.5355335, 0, 3.5355335, 0, 5, 0, -3.5355335, 0, 3.5355335, 0, 0, 0)
+transform = Transform3D(3.5355334, 0, 3.5355334, 0, 5, 0, -3.5355334, 0, 3.5355334, 0, 0, 0)
 material_overlay = SubResource("ShaderMaterial_1bvp3")
 mesh = SubResource("BoxMesh_7dm0k")
 
 [node name="Cube2" type="MeshInstance3D" parent="." unique_id=498118980]
-transform = Transform3D(2.4999997, 0, 4.3301263, 0, 5, 0, -4.3301263, 0, 2.4999997, -9, 0, 1.7064352)
+transform = Transform3D(2.4999998, 0, 4.3301263, 0, 5, 0, -4.3301263, 0, 2.4999998, -9, 0, 1.7064352)
 material_overlay = SubResource("ShaderMaterial_1bvp3")
 mesh = SubResource("BoxMesh_gxmxl")
 
 [node name="Cube3" type="MeshInstance3D" parent="." unique_id=443806478]
-transform = Transform3D(4.3301263, 0, 2.4999997, 0, 5, 0, -2.4999997, 0, 4.3301263, 9, 0, 1.7098641)
+transform = Transform3D(4.3301263, 0, 2.4999998, 0, 5, 0, -2.4999998, 0, 4.3301263, 9, 0, 1.7098641)
 material_overlay = SubResource("ShaderMaterial_1bvp3")
 mesh = SubResource("BoxMesh_svejp")
 

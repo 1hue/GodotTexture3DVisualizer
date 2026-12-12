@@ -4,7 +4,7 @@
 [ext_resource type="Shader" uid="uid://bh4h4728r6bbu" path="res://addons/texture3d_visualizer/visualizer.gdshader" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://desvyjo6ktybc" path="res://demo/camera_orbit.gd" id="2_og208"]
 [ext_resource type="Material" uid="uid://wdu5t7jxdsp6" path="res://addons/texture3d_visualizer/resources/wireframe_material.tres" id="4_f8mb2"]
-[ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://demo/resources/cellular_noise_texture_3d.tres" id="4_wrxtx"]
+[ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://addons/texture3d_visualizer/resources/cellular_noise_3d.tres" id="4_wrxtx"]
 [ext_resource type="BoxMesh" path="res://addons/texture3d_visualizer/resources/box_mesh.tres" id="5_f8mb2"]
 [ext_resource type="Script" uid="uid://brrj5rwdl44ey" path="res://addons/texture3d_visualizer/texture3d_visualizer.gd" id="5_ykfgg"]
 [ext_resource type="Texture2D" uid="uid://1lncdkj0i16o" path="res://demo/icons/pause.svg" id="6_s263n"]

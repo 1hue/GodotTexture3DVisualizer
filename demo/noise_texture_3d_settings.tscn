@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dniq7dc630eps"]
 
-[ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://demo/resources/cellular_noise_texture_3d.tres" id="4_wrxtx"]
+[ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://addons/texture3d_visualizer/resources/cellular_noise_3d.tres" id="4_wrxtx"]
 [ext_resource type="PackedScene" path="res://demo/help_button.tscn" id="8_guwsh"]
 [ext_resource type="Texture2D" uid="uid://c6ucnwohdh6q0" path="res://demo/icons/warning.svg" id="9_h7zab"]
 [ext_resource type="PackedScene" path="res://demo/property_row.tscn" id="11_lnpp2"]

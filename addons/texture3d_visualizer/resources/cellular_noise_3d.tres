@@ -1,6 +1,6 @@
 [gd_resource type="NoiseTexture3D" format=3 uid="uid://ck8aoq1w5jbm5"]
 
-[ext_resource type="Gradient" uid="uid://excxeju523ty" path="res://demo/resources/gradient_01.tres" id="1_cl205"]
+[ext_resource type="Gradient" uid="uid://excxeju523ty" path="res://demo/resources/gradient_01.tres" id="1_men6v"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_0xm2m"]
 noise_type = 2
@@ -14,6 +14,6 @@ width = 128
 height = 128
 depth = 128
 noise = SubResource("FastNoiseLite_0xm2m")
-color_ramp = ExtResource("1_cl205")
+color_ramp = ExtResource("1_men6v")
 seamless = true
 seamless_blend_skirt = 0.5
