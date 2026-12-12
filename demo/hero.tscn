@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bh2lkuymxinm8"]
 
-[ext_resource type="Script" path="res://demo/camera_orbit.gd" id="1_c6xj6"]
+[ext_resource type="Script" uid="uid://desvyjo6ktybc" path="res://demo/camera_orbit.gd" id="1_c6xj6"]
 [ext_resource type="Shader" uid="uid://5pro0ijy13j4" path="res://addons/texture3d_visualizer/wireframe.gdshader" id="2_6bw2v"]
 [ext_resource type="Shader" uid="uid://bh4h4728r6bbu" path="res://addons/texture3d_visualizer/visualizer.gdshader" id="3_kem5a"]
-[ext_resource type="NoiseTexture3D" uid="uid://cd77sbvhmb5li" path="res://demo/resources/perlin_noise_texture_3d.tres" id="4_gxmxl"]
-[ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://demo/resources/cellular_noise_texture_3d.tres" id="5_6bw2v"]
-[ext_resource type="NoiseTexture3D" uid="uid://dg53ka43bxcp8" path="res://demo/resources/simplex_noise_texture_3d.tres" id="6_kem5a"]
+[ext_resource type="NoiseTexture3D" uid="uid://cd77sbvhmb5li" path="res://addons/texture3d_visualizer/resources/perlin_noise_3d.tres" id="4_gxmxl"]
+[ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://addons/texture3d_visualizer/resources/cellular_noise_3d.tres" id="5_6bw2v"]
+[ext_resource type="NoiseTexture3D" uid="uid://dg53ka43bxcp8" path="res://addons/texture3d_visualizer/resources/simplex_noise_3d.tres" id="6_kem5a"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r1f3e"]
 sky_top_color = Color(0.050980393, 0.06666667, 0.09019608, 1)
