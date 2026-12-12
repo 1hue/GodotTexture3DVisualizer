@@ -39,6 +39,7 @@ const BOX_SCALES: Array[Vector3] = [Vector3(5, 5, 5), Vector3(5, 0.5, 5)]
 @onready var generating_bar: ProgressBar = %Generating
 @onready var generation_inputs: Array[Control] = [%SceneSettings/%Shape, %NoiseTexture3D, %FastNoiseLite, noise_presets]
 @onready var debounce: Timer = %Debounce
+@onready var fps_counter: FpsCounter = %FpsCounter
 
 var drift_direction := Vector3.RIGHT
 var turn_rate := Vector3.ZERO
@@ -154,6 +155,7 @@ func apply_pending_edits() -> void:
 # During regeneration any edits would queue a second regen and fire `changed` too early
 func set_generating(generating: bool) -> void:
 	generating_bar.visible = generating
+	fps_counter.paused = generating
 	for container in generation_inputs:
 		for button: BaseButton in container.find_children("*", "BaseButton", true, false):
 			button.disabled = generating

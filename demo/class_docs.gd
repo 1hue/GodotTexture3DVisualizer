@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT
 
 @tool
-## Parse engine class reference XMLs in [code]res://demo/docs[/code]
 class_name ClassDocs
+## Parse engine class reference XMLs in [code]res://demo/docs[/code]
 
 const DOCS_PATH := "res://demo/docs/%s.xml"
 
