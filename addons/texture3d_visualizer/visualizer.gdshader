@@ -51,18 +51,20 @@ float intersectBox(vec3 rayOrigin, vec3 rayDir, vec3 size) {
 	return tExit;
 }
 
-vec3 getTextureLodSize() {
+int getLod() {
 	#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-	int currentLod = 0;
+	return 0;
 	#else
 	int levelCount = textureQueryLevels(tex);
-	int currentLod = lod_bias < 0.0
+	return lod_bias < 0.0
 		? 0
 		: int(floor(mix(0.0, float(levelCount - 1), lod_bias)));
 	#endif
+}
 
+vec3 getTextureLodSize(int lod) {
 	// Base LOD 0=128x128, 1=64x64, 2=32x32, ...
-	vec3 size = vec3(textureSize(tex, currentLod));
+	vec3 size = vec3(textureSize(tex, lod));
 	// Allow sampling at fidelity higher than existing texels
 	if (lod_bias < 0.0) {
 		size *= pow(2, abs(lod_bias));
@@ -100,7 +102,8 @@ void fragment() {
 	vec4 rayDirModel = inverse(MODEL_MATRIX) * rayDirWorld; // World space to model space
 	vec3 rayDir = normalize(rayDirModel.xyz);
 
-	vec3 texSize = swizzle(getTextureLodSize());
+	int lod = getLod();
+	vec3 texSize = swizzle(getTextureLodSize(lod));
 	vec3 texCoord = modelCoord * texSize / model_size;
 
 	// Length in texture coordinate space, e.g. 128 when perpendicular to the far surface of a 128x128 tex
@@ -123,7 +126,7 @@ void fragment() {
 		float rayProgress = float(i) / float(raySteps - 1);
 		vec3 coord = swizzle(mix(UVW, exitUVW, rayProgress));
 
-		vec4 sample = texture(tex, coord, lod_bias);
+		vec4 sample = textureLod(tex, coord, float(lod));
 
 		acc.rgb += sample.rgb * sample.a * transparency;
 		acc.a += sample.a * transparency;
