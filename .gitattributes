@@ -8,4 +8,8 @@
 
 /\.* export-ignore
 /README\.md export-ignore
+/REUSE\.toml export-ignore
+/LICENSES export-ignore
+/Makefile export-ignore
 /assets/images export-ignore
+*.xcf export-ignore

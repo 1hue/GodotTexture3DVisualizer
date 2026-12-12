@@ -1,0 +1,8 @@
+version = 1
+SPDX-PackageName = "GodotTexture3DVisualizer"
+SPDX-PackageDownloadLocation = "https://github.com/1hue/GodotTexture3DVisualizer"
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 1hue"
+SPDX-License-Identifier = "MIT"
