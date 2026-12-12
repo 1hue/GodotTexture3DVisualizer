@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bqielcmlwu2in"]
+
+[node name="HelpTooltip" type="RichTextLabel" unique_id=805611150]
+custom_minimum_size = Vector2(360, 0)
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+fit_content = true

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dkqusdato3i4n"]
+
+[ext_resource type="Script" uid="uid://ci4x4qt8j5vh6" path="res://demo/property_row.gd" id="1_7pm8f"]
+[ext_resource type="PackedScene" uid="uid://bisax1fxqarej" path="res://demo/help_button.tscn" id="2_t06td"]
+[ext_resource type="PackedScene" uid="uid://lcjm4bxd7h7m" path="res://demo/number_field.tscn" id="3_hkv65"]
+
+[node name="PropertyRow" type="VBoxContainer" unique_id=1339913196]
+script = ExtResource("1_7pm8f")
+
+[node name="Header" type="HBoxContainer" parent="." unique_id=905346883]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Header" unique_id=362468189]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CheckBox" type="CheckBox" parent="Header" unique_id=1853402583]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Help" parent="Header" unique_id=1916059214 instance=ExtResource("2_t06td")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="NumberField" parent="." unique_id=1557624863 instance=ExtResource("3_hkv65")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="." unique_id=1904449704]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[connection signal="toggled" from="Header/CheckBox" to="." method="edit"]
+[connection signal="value_changed" from="NumberField" to="." method="edit"]
+[connection signal="item_selected" from="OptionButton" to="." method="edit"]

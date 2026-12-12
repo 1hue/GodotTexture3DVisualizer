@@ -1,5 +1,6 @@
 # Copyright (c) 2025 1hue - MIT License
-## Property descriptions from engine class reference XMLs in [code]res://demo/docs[/code]
+@tool
+## Parse engine class reference XMLs in [code]res://demo/docs[/code]
 class_name ClassDocs
 
 const DOCS_PATH := "res://demo/docs/%s.xml"

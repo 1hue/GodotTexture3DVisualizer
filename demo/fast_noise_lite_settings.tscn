@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://gl6ksilnsb4c"]
+
+[ext_resource type="PackedScene" path="res://demo/property_row.tscn" id="11_l6fyw"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nr33a"]
+
+[node name="NoiseProperties" type="VBoxContainer" unique_id=117359917]
+theme_override_constants/separation = 16
+
+[node name="NoiseType" parent="." unique_id=1035482652 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "noise_type"
+
+[node name="Seed" parent="." unique_id=1062164867 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "seed"
+
+[node name="Frequency" parent="." unique_id=534557548 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "frequency"
+
+[node name="Fractal" type="Label" parent="." unique_id=996489838]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Fractal"
+
+[node name="FractalType" parent="." unique_id=2011262490 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "fractal_type"
+
+[node name="FractalOctaves" parent="." unique_id=1431804890 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "fractal_octaves"
+
+[node name="FractalLacunarity" parent="." unique_id=760425524 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "fractal_lacunarity"
+
+[node name="FractalGain" parent="." unique_id=1184966250 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "fractal_gain"
+
+[node name="FractalWeightedStrength" parent="." unique_id=790713932 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "fractal_weighted_strength"
+
+[node name="FractalPingPongStrength" parent="." unique_id=91173781 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "fractal_ping_pong_strength"
+
+[node name="Cellular" type="Label" parent="." unique_id=825565847]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Cellular"
+
+[node name="CellularDistanceFunction" parent="." unique_id=1778078582 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "cellular_distance_function"
+
+[node name="CellularJitter" parent="." unique_id=615499207 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "cellular_jitter"
+
+[node name="CellularReturnType" parent="." unique_id=1279539356 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "cellular_return_type"
+
+[node name="DomainWarp" type="Label" parent="." unique_id=39205440]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Domain Warp"
+
+[node name="DomainWarpEnabled" parent="." unique_id=16410169 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "domain_warp_enabled"
+
+[node name="DomainWarpType" parent="." unique_id=580565369 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "domain_warp_type"
+
+[node name="DomainWarpAmplitude" parent="." unique_id=1288425640 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "domain_warp_amplitude"
+
+[node name="DomainWarpFrequency" parent="." unique_id=761565256 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "domain_warp_frequency"
+
+[node name="DomainWarpFractalType" parent="." unique_id=610832790 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "domain_warp_fractal_type"
+
+[node name="DomainWarpFractalOctaves" parent="." unique_id=1114351190 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "domain_warp_fractal_octaves"
+
+[node name="DomainWarpFractalLacunarity" parent="." unique_id=1186591218 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "domain_warp_fractal_lacunarity"
+
+[node name="DomainWarpFractalGain" parent="." unique_id=1114854296 instance=ExtResource("11_l6fyw")]
+layout_mode = 2
+resource = SubResource("FastNoiseLite_nr33a")
+property = "domain_warp_fractal_gain"

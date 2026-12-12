@@ -1,9 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bisax1fxqarej"]
 
-[ext_resource type="Script" path="res://demo/help_button.gd" id="1_help"]
+[ext_resource type="Script" uid="uid://bil0241bx44ue" path="res://demo/help_button.gd" id="1_6f91n"]
+[ext_resource type="PackedScene" uid="uid://bqielcmlwu2in" path="res://demo/help_tooltip.tscn" id="2_nhzf3"]
 
-[node name="HelpButton" type="Button"]
+[node name="HelpButton" type="Button" unique_id=1481734574]
 focus_mode = 0
 text = "?"
 flat = true
-script = ExtResource("1_help")
+script = ExtResource("1_6f91n")
+tooltip_scene = ExtResource("2_nhzf3")
