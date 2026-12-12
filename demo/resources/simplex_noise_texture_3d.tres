@@ -1,8 +1,6 @@
 [gd_resource type="NoiseTexture3D" format=3 uid="uid://dg53ka43bxcp8"]
 
-[sub_resource type="Gradient" id="Gradient_n4w22"]
-offsets = PackedFloat32Array(0.056663334, 0.17582667, 0.31474838)
-colors = PackedColorArray(0, 0, 0, 1, 0.06999999, 0.82949996, 1, 1, 0, 0, 0, 0)
+[ext_resource type="Gradient" path="res://demo/resources/gradient_03.tres" id="1_5g3wc"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_tlfx0"]
 noise_type = 0
@@ -16,5 +14,7 @@ width = 128
 height = 128
 depth = 128
 noise = SubResource("FastNoiseLite_tlfx0")
-color_ramp = SubResource("Gradient_n4w22")
+color_ramp = ExtResource("1_5g3wc")
+seamless = true
 invert = true
+seamless_blend_skirt = 0.5
