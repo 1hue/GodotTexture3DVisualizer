@@ -11,6 +11,7 @@ sky_top_color = Color(0.043137256, 0.05882353, 0.07058824, 1)
 sky_horizon_color = Color(0.11728484, 0.12519643, 0.1304476, 1)
 ground_bottom_color = Color(0.0448, 0.060760003, 0.07, 1)
 ground_horizon_color = Color(0.11728484, 0.12519643, 0.1304476, 1)
+use_debanding = false
 
 [sub_resource type="Sky" id="Sky_0xm2m"]
 sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
