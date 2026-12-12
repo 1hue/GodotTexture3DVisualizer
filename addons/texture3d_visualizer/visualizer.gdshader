@@ -103,12 +103,13 @@ void fragment() {
 	vec3 rayDir = normalize(rayDirModel.xyz);
 
 	int lod = getLod();
-	vec3 texSize = swizzle(getTextureLodSize(lod));
+	vec3 lodSize = getTextureLodSize(lod);
+	vec3 texSize = swizzle(lodSize);
 	vec3 texCoord = modelCoord * texSize / model_size;
 
 	// Length in texture coordinate space, e.g. 128 when perpendicular to the far surface of a 128x128 tex
 	float rayLength = intersectBox(texCoord, rayDir, texSize);
-	if (rayLength < 0.0) {
+	if (rayLength <= 0.0) {
 		discard;
 	}
 
@@ -119,6 +120,7 @@ void fragment() {
 	// skipping over texels produces nonsensical results.
 	// Scenarios where performance is important should have mipmaps generated.
 	int raySteps = max(int(ceil(rayLength)), 2);
+	float stepLength = rayLength / float(raySteps - 1) * float(textureSize(tex, 0).x) / lodSize.x;
 	vec4 acc = vec4(0);
 	float transparency = 1.0;
 	
@@ -128,9 +130,11 @@ void fragment() {
 
 		vec4 sample = textureLod(tex, coord, float(lod));
 
-		acc.rgb += sample.rgb * sample.a * transparency;
-		acc.a += sample.a * transparency;
-		transparency *= 1.0 - sample.a;
+		float opacity = 1.0 - pow(1.0 - sample.a, stepLength);
+
+		acc.rgb += sample.rgb * opacity * transparency;
+		acc.a += opacity * transparency;
+		transparency *= 1.0 - opacity;
 		
 		if (transparency <= 1e-5) {
 			// Stop raymarching if fragment has accummulated full opacity
