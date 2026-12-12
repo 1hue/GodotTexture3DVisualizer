@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ccuhu58msjtrv"]
+
+[ext_resource type="Script" uid="uid://cbmumda7tgabn" path="res://demo/fps_counter.gd" id="1_m4t8x"]
+
+[node name="FpsCounter" type="Label" unique_id=1648091061]
+text = "0 FPS
+0 low"
+horizontal_alignment = 2
+script = ExtResource("1_m4t8x")

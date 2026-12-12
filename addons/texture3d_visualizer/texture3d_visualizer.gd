@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT
 
 @tool
-extends MeshInstance3D
 class_name Texture3DVisualizer
+extends MeshInstance3D
 ## Basic helper for [code]visualizer.gdshader[/code]
 ##
 ## Use as a starting point for lots of nodes with different variations of noise.
