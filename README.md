@@ -50,15 +50,13 @@ For the purposes of demonstration, a [`NoiseTexture3D`](https://docs.godotengine
 
 1. Create a `MeshInstance3D` node in your scene.
 
-2. Set the Mesh to be `BoxMesh` of size `5m`x`5m`x`5m`.
+2. Set the Mesh to be a `BoxMesh`, keeping default size `1m x 1m x 1m` - shader treats the mesh as a unit cube and takes the size from the node scale - set `scale` if needed.
 
 3. Set the Material or Surface Material Override to a new `ShaderMaterial`.
 
 4. Set [`visualizer.gdshader`](/addons/texture3d_visualizer/visualizer.gdshader) as the material's shader by dragging the file or using "Load"/"Quick Load".
 
 5. Set your 3D texture as the "Tex" shader parameter.
-
-6. Ensure the "Model Size" shader parameter matches the mesh size.
 
 </details>
 <details>
