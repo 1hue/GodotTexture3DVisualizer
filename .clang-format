@@ -11,7 +11,6 @@ AlignTrailingComments:
   Kind: Never
 AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: Never
-# Terrain3D needs //INSERT: markers without space
 SpacesInLineCommentPrefix:
   Minimum: 0
   Maximum: -1
