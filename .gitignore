@@ -3,7 +3,6 @@
 /dist
 *~
 *.tmp
-export_presets.cfg
 .directory
 .DS_Store
 Thumbs.db
