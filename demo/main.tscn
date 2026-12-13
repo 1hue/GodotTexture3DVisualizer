@@ -39,7 +39,6 @@ shader_parameter/offset = Vector3(0, 0, 0)
 shader_parameter/translation = 0
 shader_parameter/lod_bias = 0.0
 shader_parameter/alpha_thickness = 0.04
-shader_parameter/inverse_in_vertex = true
 
 [sub_resource type="FoldableGroup" id="FoldableGroup_2i1d2"]
 resource_local_to_scene = false
