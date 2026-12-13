@@ -8,10 +8,6 @@
 
 <br>
 
----
-
-<br>
-
 **Q:** _How?_<br>
 **A:** Raymarching
 
