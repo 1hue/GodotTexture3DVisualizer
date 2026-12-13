@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 shader_type spatial;
-render_mode unshaded, fog_disabled, shadows_disabled, blend_premul_alpha;
+render_mode unshaded, fog_disabled, shadows_disabled, blend_premul_alpha, cull_front;
 
 uniform sampler3D tex : source_color, hint_default_black, repeat_enable, filter_linear_mipmap;
 
@@ -102,7 +102,7 @@ void fragment() {
 	vec3 UVW = modelCoord + 0.5;
 
 	// For this fragment, the direction of raymarching is opposite of VIEW
-	vec4 rayDirWorld = INV_VIEW_MATRIX * vec4(-VIEW, 0); // View space to world space
+	vec4 rayDirWorld = INV_VIEW_MATRIX * vec4(VIEW, 0); // View space to world space
 	vec4 rayDirModel = inverse(MODEL_MATRIX) * rayDirWorld; // World space to model space
 
 	int lod = getLod();
@@ -115,13 +115,15 @@ void fragment() {
 	texRayDir /= texelsPerMetreAlongRay;
 
 	// Length in texture coordinate space, e.g. 128 when perpendicular to the far surface of a 128x128 tex
-	float rayLength = intersectBox(texCoord, texRayDir, texSize);
+	float boxLength = intersectBox(texCoord, texRayDir, texSize);
+	float cameraLength = dot(VERTEX, -VIEW) * texelsPerMetreAlongRay;
+	float rayLength = min(boxLength, cameraLength);
 	if (rayLength <= 0.0) {
-		discard;
+		discard; // With cull_front, this is rays near edges - shouldn't be possible but maybe float error
 	}
 
-	vec3 exitTexCoord = texCoord + (rayLength * texRayDir);
-	vec3 exitUVW = exitTexCoord / texSize + 0.5;
+	vec3 nearTexCoord = texCoord + (rayLength * texRayDir);
+	vec3 nearUVW = nearTexCoord / texSize + 0.5;
 
 	// Number of ray steps must go hand in hand with mipmaps. Reducing the number of steps by simply
 	// skipping over texels produces nonsensical results.
@@ -133,7 +135,7 @@ void fragment() {
 
 	for (int i = 0; i < raySteps; i++) {
 		float rayProgress = float(i) / float(raySteps - 1);
-		vec3 coord = swizzle(mix(UVW, exitUVW, rayProgress)) + offset;
+		vec3 coord = swizzle(mix(nearUVW, UVW, rayProgress)) + offset;
 
 		vec4 sample = textureLod(tex, coord, float(lod));
 

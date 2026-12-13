@@ -2,44 +2,76 @@
 
 # Godot Texture3D Visualizer
 
-<sup>Demo: https://1hue.dev/demos/godot-texture3d-visualizer/</sup>
+**Demo:** https://1hue.dev/demos/godot-texture3d-visualizer/
 
-Render and visualize 3-dimensional textures in their entirety in 3D space using spatial shaders.
+**Godot Asset Store:** https://store.godotengine.org/asset/1hue/texture3d-visualizer/
+
+<br>
+
+---
+
+<br>
+
+**Q:** _How?_<br>
+**A:** Raymarching
+
+**Q:** _Why?_<br>
+**A:** Use cases include clouds, space nebulae (still clouds), science game visualizations (clouds of particles). Gasses, liquids. Anything volumetric.
+
+**Q:** _Why not just a regular shader, and skip the 3D textures?_<br>
+**A:** This _is_ a regular shader. Think of the texture like storage space in 3D.
+
+**Q:** _Isn't that what meshes are for?_<br>
+**A:** A mesh is a point cloud (vertices) joined together by flat surfaces (faces). Instead, this lets you define a contiguous mass of any shape or form in 3D space.
+
+**Q:** _Why not just [`GPUParticles3D`](https://docs.godotengine.org/en/stable/classes/class_gpuparticles3d.html)?_<br>
+**A:** For individual points and trails, yes. For anything that needs to form a contiguous mass, Texture3D.
+
+**Q:** _Aren't 3D textures like super expensive?_<br>
+**A:** Past a certain resolution, yes. But 256px³ RGBA8 is only 64MB. Rendering it is the cost of sampling at each raymarching step. And steps here are tied to the resolution, up to 1.73x for diagonals inside the cube. Plus however much screen space the texture takes up.
+
+**Q:** _But for real, what would I use it for?_<br>
+**A:** Some cool compute shaders inspired by real world physics. Subatomic particle visualizations and stuff. Use [`Texture3DRD`](https://docs.godotengine.org/en/stable/classes/class_texture3drd.html).
+
+**Q:** _Give me an actual game idea._<br>
+**A:** Little Bobby and the lost tau neutrinos.
 
 <br />
 
-The magic happens in [`visualizer.gdshader`](/addons/texture3d_visualizer/visualizer.gdshader) which raymarches through a texture based on camera angle, and projects the texture onto the surface of a cube.
+## Overview
 
-The texture could be loaded from file or it could be a [`Texture3DRD`](https://docs.godotengine.org/en/stable/classes/class_texture3drd.html) created on the GPU, but this is up to you - it _must be provided_ to the shader as a parameter.
+Render and visualize 3-dimensional textures.
 
-The texture is ingested as a `sampler3D` uniform and is sampled for each fragment a number of times using raymarching.
+The shader raymarches (walks in a certain direction) through the 3D texture based on camera angle, and projects the gathered colours onto the surface of the cube that you're looking at.
 
-For the purposes of demonstration, a [`NoiseTexture3D`](https://docs.godotengine.org/en/stable/classes/class_noisetexture3d.html) is used.
+The texture could be loaded from file or it could be a [`Texture3DRD`](https://docs.godotengine.org/en/stable/classes/class_texture3drd.html) created on the GPU.
+
+For the demo, a [`NoiseTexture3D`](https://docs.godotengine.org/en/stable/classes/class_noisetexture3d.html) is used.
 
 <br />
 
 ## Features
 
-- **Irregular cuboid sizes**
+- **Lean**
+  - Written with performance in mind. No unnecessary math, no slop.
 
-  - Not just cubes; `1m×2m×3m` is acceptable.
+- **Any size**
+  - Just use `scale` to stretch to desired dimensions - the shader adapts.
+  - Note that the mesh itself needs to be `1x1x1m³`.
 
 - **LOD support**
 
   - When mipmaps are present, raymarching and sampling the texture at the specified mipmap level is fully supported.
-  - Sampling at fidelities _higher_ than the texture size, e.g. `128` raymarching steps for a `64px` texture.
+  - Note that Godot's noise textures don't automatically produce mipmaps, as of v4.8.
 
 - **Dynamic raymarching**
 
-  - For a texture of `64px³`, the vast majority of fragments will raymarch less or more than `64` steps.
+  - For each fragment, a `64px³` texture is sampled around `64` steps, up to `1.73x` at the cube's longest diagonals (corner to corner inside the cube).
+  - Early exits once full alpha is accummulated.
 
 - **Smoothed and raw pixel view**
 
-  - Nearest or linear filtering. Approximation or pixelation.
-
-- **Rotation**
-
-  - Sometimes, texture Z-depth ought to correspond to world Y. Or any other configuration.
+  - Nearest or linear filtering - approximation or pixelation.
 
 <br />
 
@@ -48,13 +80,17 @@ For the purposes of demonstration, a [`NoiseTexture3D`](https://docs.godotengine
 <details>
 <summary><h3>Shader use</h3></summary>
 
+Simply use the provided [`default_material.tres`](/addons/texture3d_visualizer/resources/default_material.tres).
+
+### Manually
+
 1. Create a `MeshInstance3D` node in your scene.
 
-2. Set the Mesh to be a `BoxMesh`, keeping default size `1m x 1m x 1m` - shader treats the mesh as a unit cube and takes the size from the node scale - set `scale` if needed.
+2. Set the Mesh to be a `BoxMesh` of size `1x1x1m` - shader treats the mesh as a unit cube - set `scale` if needed.
 
-3. Set the Material or Surface Material Override to a new `ShaderMaterial`.
+3. Set the Material to a new `ShaderMaterial` (either on the mesh itself or as Material Override, no difference).
 
-4. Set [`visualizer.gdshader`](/addons/texture3d_visualizer/visualizer.gdshader) as the material's shader by dragging the file or using "Load"/"Quick Load".
+4. Set [`visualizer.gdshader`](/addons/texture3d_visualizer/visualizer.gdshader) as the material's shader.
 
 5. Set your 3D texture as the "Tex" shader parameter.
 
@@ -71,7 +107,7 @@ A basic helper node that sets up the shader is included as a Godot plugin.
 
 3. Set your texture as the `tex` shader parameter in Material Override.
 
-The node starts as a BoxMesh showing a default noise texture with a wireframe Material Overlay.
+The node serves as a starting point.
 
 </details>
 
@@ -85,7 +121,7 @@ The node starts as a BoxMesh showing a default noise texture with a wireframe Ma
 </summary>
 <br />
 
-**A:** Ensure that your texture has the same proportions as the box size. For example, a `128x128x128` texture will become warped when trying to fit into a `128x64x128` space.
+**A:** Ensure that the box mesh is of size `1x1x1m`. Use `scale` to resize if needed.
 
 <br />
 </details>
@@ -102,37 +138,6 @@ The node starts as a BoxMesh showing a default noise texture with a wireframe Ma
 
 <br />
 
-## Passing a texture to the shader
-
-Get a hold of your texture. Perhaps load it from file. Then, simply set it as the shader parameter `tex`:
-
-```gdscript
-# scene.gd
-
-@onready var node: MeshInstance3D = $Cube
-
-func set_texture(texture: Texture3D) -> void:
-	var mesh: BoxMesh = node.mesh
-
-	# Grab the material. This depends on how/where you set it.
-	var material: ShaderMaterial = mesh.material
-	#var material: ShaderMaterial = mesh.surface_get_material(0)
-	#var material: ShaderMaterial = node.get_surface_override_material(0)
-
-	material.set_shader_parameter(&"tex", texture)
-```
-
-The texture is then, effectively, transferred from the CPU to the GPU and available to the shader as a `sampler3D` uniform (variable).
-
-<br />
-
-> [!TIP]
-> The texture's orientation (XYZ) will align with world orientation (XYZ).
->
-> To rearrange the axes and effectively flip your texture 90°, set the "Translation" parameter to `XZY`. This maps texture Z axis coordinates to world Y; texture `XYZ` -> world `XZY`.
-
-<br />
-
 ## Compatibility
 
 Tested with:
@@ -141,26 +146,19 @@ Tested with:
 - Compatibility/WebGL mode
 - Godot v4.8
 
-The wireframe/cube outline used for the demo works in Mobile/Forward+ only.
+The wireframe works in Mobile/Forward+ only.
 
 <br />
 
 ## Screenshots
 
-### MeshInstance3D Material
+<details>
+<summary>View</summary>
 
-![Screenshot of MeshInstance3D Material](/assets/images/mesh_instance_3d.png)
+![Screenshot of Texture3D Visualizer rendering Cellular 3-dimensional noise](/assets/images/screenshot_01.png)
 
----
+![Screenshot of Texture3D Visualizer rendering Simplex 3-dimensional noise](/assets/images/screenshot_02.png)
 
-### Shader parameters
+![Screenshot of Texture3D Visualizer rendering Perlin 3-dimensional noise](/assets/images/screenshot_03.png)
 
-![Screenshot of Shader Parameters](/assets/images/shader_parameters.png)
-
----
-
-### Compatibility mode
-
-Top right of editor:
-
-![Screenshot of Compatibility and Forward+ rendering modes](/assets/images/compatibility_mode.png)
+</details>
