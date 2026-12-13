@@ -1,7 +1,5 @@
 ![Godot Texture3D Visualizer](/assets/images/hero-sm.webp)
 
-# Godot Texture3D Visualizer
-
 **Demo:** https://1hue.dev/demos/godot-texture3d-visualizer/
 
 **Godot Asset Store:** https://store.godotengine.org/asset/1hue/texture3d-visualizer/
