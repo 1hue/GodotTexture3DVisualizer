@@ -105,6 +105,19 @@ The node serves as a starting point.
 
 <br />
 
+## Known issues
+
+None really. However, room for improvement:
+
+- Allow camera inside the cube.
+  - Render onto backfaces, inside the cube, instead of its outer surfaces.
+
+- Noise texture mipmaps.
+  - Not included here because the noise texture is used only for demo purposes. This addon is about rendering 3D textures, not specifically noise.
+
+- Derivatives for mipmaps, maybe.
+  - You'd have to start with a mipmaped texture and benchmark to judge if it's actually worth the effort/complexity.
+
 ## Common solutions
 
 <details>
