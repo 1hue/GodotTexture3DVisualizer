@@ -9,12 +9,12 @@
 [ext_resource type="Script" uid="uid://brrj5rwdl44ey" path="res://addons/texture3d_visualizer/texture3d_visualizer.gd" id="5_ykfgg"]
 [ext_resource type="Texture2D" uid="uid://1lncdkj0i16o" path="res://demo/icons/pause.svg" id="6_s263n"]
 [ext_resource type="Texture2D" uid="uid://m2fech43nkph" path="res://demo/icons/reset.svg" id="7_zlngv"]
-[ext_resource type="PackedScene" path="res://demo/help_button.tscn" id="8_w8g2k"]
-[ext_resource type="PackedScene" path="res://demo/foldable_panel.tscn" id="15_tc1ld"]
+[ext_resource type="PackedScene" uid="uid://bisax1fxqarej" path="res://demo/help_button.tscn" id="8_w8g2k"]
+[ext_resource type="PackedScene" uid="uid://uqhntds256kw" path="res://demo/foldable_panel.tscn" id="15_tc1ld"]
 [ext_resource type="PackedScene" path="res://demo/scene_settings.tscn" id="16_ztt77"]
 [ext_resource type="PackedScene" uid="uid://dniq7dc630eps" path="res://demo/noise_texture_3d_settings.tscn" id="17_4a9w1"]
-[ext_resource type="PackedScene" path="res://demo/fast_noise_lite_settings.tscn" id="18_y8xot"]
-[ext_resource type="PackedScene" path="res://demo/fps_counter.tscn" id="19_k2m7d"]
+[ext_resource type="PackedScene" uid="uid://gl6ksilnsb4c" path="res://demo/fast_noise_lite_settings.tscn" id="18_y8xot"]
+[ext_resource type="PackedScene" uid="uid://ccuhu58msjtrv" path="res://demo/fps_counter.tscn" id="19_k2m7d"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_top_color = Color(0.043137256, 0.05882353, 0.07058824, 1)
@@ -39,7 +39,6 @@ shader_parameter/offset = Vector3(0, 0, 0)
 shader_parameter/translation = 0
 shader_parameter/lod_bias = 0.0
 shader_parameter/alpha_thickness = 0.04
-shader_parameter/inverse_in_vertex = true
 
 [sub_resource type="FoldableGroup" id="FoldableGroup_2i1d2"]
 resource_local_to_scene = false
@@ -115,10 +114,10 @@ folded = true
 title = "Scene"
 foldable_group = SubResource("FoldableGroup_2i1d2")
 
-[node name="Scroll" parent="UI/TopLeft/Scene" index="0"]
+[node name="Scroll" parent="UI/TopLeft/Scene" index="0" unique_id=1761206651]
 visible = false
 
-[node name="SceneSettings" parent="UI/TopLeft/Scene/Scroll/MarginContainer" index="0" unique_id=1390235864 instance=ExtResource("16_ztt77")]
+[node name="SceneSettings" parent="UI/TopLeft/Scene/Scroll/MarginContainer" parent_id_path=PackedInt32Array(1290548526, 872190223) index="0" unique_id=1390235864 instance=ExtResource("16_ztt77")]
 unique_name_in_owner = true
 
 [node name="LodBiasField" parent="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings/LodBias" index="1"]
@@ -339,14 +338,10 @@ allow_lesser = false
 unique_name_in_owner = true
 layout_mode = 2
 accessibility_name = "NoiseTexture3D"
-folded = true
 title = "NoiseTexture3D"
 foldable_group = SubResource("FoldableGroup_2i1d2")
 
-[node name="Scroll" parent="UI/TopLeft/NoiseTexture3D" index="0"]
-visible = false
-
-[node name="NoiseTexture3DSettings" parent="UI/TopLeft/NoiseTexture3D/Scroll/MarginContainer" index="0" unique_id=1162794445 instance=ExtResource("17_4a9w1")]
+[node name="NoiseTexture3DSettings" parent="UI/TopLeft/NoiseTexture3D/Scroll/MarginContainer" parent_id_path=PackedInt32Array(48201465, 872190223) index="0" unique_id=1162794445 instance=ExtResource("17_4a9w1")]
 unique_name_in_owner = true
 layout_mode = 2
 
@@ -358,11 +353,12 @@ folded = true
 title = "FastNoiseLite"
 foldable_group = SubResource("FoldableGroup_2i1d2")
 
-[node name="Scroll" parent="UI/TopLeft/FastNoiseLite" index="0"]
+[node name="Scroll" parent="UI/TopLeft/FastNoiseLite" index="0" unique_id=1761206651]
 visible = false
 
-[node name="NoiseProperties" parent="UI/TopLeft/FastNoiseLite/Scroll/MarginContainer" index="0" unique_id=482959982 instance=ExtResource("18_y8xot")]
+[node name="NoiseProperties" parent="UI/TopLeft/FastNoiseLite/Scroll/MarginContainer" parent_id_path=PackedInt32Array(1698605949, 872190223) index="0" unique_id=482959982 instance=ExtResource("18_y8xot")]
 unique_name_in_owner = true
+layout_mode = 2
 
 [node name="Generating" type="ProgressBar" parent="UI" unique_id=1352634454]
 unique_name_in_owner = true
