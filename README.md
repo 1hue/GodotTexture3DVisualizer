@@ -10,7 +10,7 @@
 **A:** Raymarching
 
 **Q:** _Why?_<br>
-**A:** Use cases include clouds, space nebulae (still clouds), science game visualizations (clouds of particles). Gasses, liquids. Anything volumetric.
+**A:** Use cases include clouds, space nebulae (still clouds), science game visualizations (clouds of particles). Gasses, liquids. Anything volumetric and limited in size.
 
 **Q:** _Why not just a regular shader, and skip the 3D textures?_<br>
 **A:** This _is_ a regular shader. Think of the texture like storage space in 3D.
@@ -21,11 +21,14 @@
 **Q:** _Why not just [GPUParticles3D](https://docs.godotengine.org/en/stable/classes/class_gpuparticles3d.html)?_<br>
 **A:** For individual points and trails, yes. For anything that needs to form a contiguous mass, Texture3D.
 
+**Q:** _What about [CompositorEffects](https://docs.godotengine.org/en/stable/tutorials/rendering/compositor.html)?_<br>
+**A:** For global effects like clouds, yes. For limited size objects, Texture3DVisualizer. You get the performance benefits of [GeometryInstance3D](https://docs.godotengine.org/en/stable/classes/class_geometryinstance3d.html) - free frustum culling, visibility range, etc.
+
 **Q:** _Aren't 3D textures like super expensive?_<br>
 **A:** Past a certain resolution, yes. But 256px³ RGBA8 is only 64MB. Rendering it is the cost of sampling at each raymarching step. And steps here are tied to the resolution, up to 1.73x for diagonals inside the cube. Plus however much screen space the texture takes up.
 
 **Q:** _But for real, what would I use it for?_<br>
-**A:** Some cool compute shaders inspired by real world physics. Subatomic particle visualizations and stuff. Use [Texture3DRD](https://docs.godotengine.org/en/stable/classes/class_texture3drd.html).
+**A:** Some cool compute shaders inspired by real world physics. Subatomic particle visualizations and stuff. A hologram that shows a nebula with enemy blips or a virus spreading. Use [Texture3DRD](https://docs.godotengine.org/en/stable/classes/class_texture3drd.html).
 
 **Q:** _Give me an actual game idea._<br>
 **A:** Little Bobby and the lost tau neutrinos.
@@ -51,7 +54,7 @@ For the demo, a [NoiseTexture3D](https://docs.godotengine.org/en/stable/classes/
 
 - **Any size**
   - Just use `scale` to stretch to desired dimensions - the shader adapts.
-  - Note that the mesh itself needs to be `1x1x1m³`.
+  - Note that the mesh itself needs to be `1x1x1m`.
 
 - **LOD support**
 
@@ -112,11 +115,13 @@ None really. However, room for improvement:
 - Allow camera inside the cube.
   - Render onto backfaces, inside the cube, instead of its outer surfaces.
 
+- Shadows and light. Currently unshaded.
+
 - Noise texture mipmaps.
-  - Not included here because the noise texture is used only for demo purposes. This addon is about rendering 3D textures, not specifically noise.
+  - Not included here because the noise texture is used only for demo purposes. This addon is about rendering 3D textures, not noise generation.
 
 - Derivatives for mipmaps, maybe.
-  - You'd have to start with a mipmaped texture and benchmark to judge if it's actually worth the effort/complexity.
+  - You'd have to start with a mipmaped texture and benchmark to judge if it's actually worth the effort and complexity.
 
 ## Common solutions
 
