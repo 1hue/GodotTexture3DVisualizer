@@ -13,3 +13,4 @@
 /Makefile export-ignore
 /assets/images export-ignore
 *.xcf export-ignore
+export_* export-ignore
