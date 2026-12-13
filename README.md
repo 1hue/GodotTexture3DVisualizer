@@ -20,14 +20,14 @@
 **Q:** _Isn't that what meshes are for?_<br>
 **A:** A mesh is a point cloud (vertices) joined together by flat surfaces (faces). Instead, this lets you define a contiguous mass of any shape or form in 3D space.
 
-**Q:** _Why not just [`GPUParticles3D`](https://docs.godotengine.org/en/stable/classes/class_gpuparticles3d.html)?_<br>
+**Q:** _Why not just [GPUParticles3D](https://docs.godotengine.org/en/stable/classes/class_gpuparticles3d.html)?_<br>
 **A:** For individual points and trails, yes. For anything that needs to form a contiguous mass, Texture3D.
 
 **Q:** _Aren't 3D textures like super expensive?_<br>
 **A:** Past a certain resolution, yes. But 256px³ RGBA8 is only 64MB. Rendering it is the cost of sampling at each raymarching step. And steps here are tied to the resolution, up to 1.73x for diagonals inside the cube. Plus however much screen space the texture takes up.
 
 **Q:** _But for real, what would I use it for?_<br>
-**A:** Some cool compute shaders inspired by real world physics. Subatomic particle visualizations and stuff. Use [`Texture3DRD`](https://docs.godotengine.org/en/stable/classes/class_texture3drd.html).
+**A:** Some cool compute shaders inspired by real world physics. Subatomic particle visualizations and stuff. Use [Texture3DRD](https://docs.godotengine.org/en/stable/classes/class_texture3drd.html).
 
 **Q:** _Give me an actual game idea._<br>
 **A:** Little Bobby and the lost tau neutrinos.
@@ -40,9 +40,9 @@ Render and visualize 3-dimensional textures.
 
 The shader raymarches (walks in a certain direction) through the 3D texture based on camera angle, and projects the gathered colours onto the surface of the cube that you're looking at.
 
-The texture could be loaded from file or it could be a [`Texture3DRD`](https://docs.godotengine.org/en/stable/classes/class_texture3drd.html) created on the GPU.
+The texture could be loaded from file or it could be a [Texture3DRD](https://docs.godotengine.org/en/stable/classes/class_texture3drd.html) created on the GPU.
 
-For the demo, a [`NoiseTexture3D`](https://docs.godotengine.org/en/stable/classes/class_noisetexture3d.html) is used.
+For the demo, a [NoiseTexture3D](https://docs.godotengine.org/en/stable/classes/class_noisetexture3d.html) is used.
 
 <br />
 
