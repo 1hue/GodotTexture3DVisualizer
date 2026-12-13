@@ -73,12 +73,10 @@ For the demo, a [NoiseTexture3D](https://docs.godotengine.org/en/stable/classes/
 
 ## Instructions
 
-<details>
-<summary><h3>Shader use</h3></summary>
-
 Simply use the provided [`default_material.tres`](/addons/texture3d_visualizer/resources/default_material.tres).
 
-### Manually
+<details>
+<summary><h3>Manual use</h3></summary>
 
 1. Create a `MeshInstance3D` node in your scene.
 
@@ -128,7 +126,7 @@ The node serves as a starting point.
 </summary>
 <br />
 
-**A:** Swap `filter_linear_mipmap` for `filter_nearest_mipmap` in [`visualizer.gdshader`](/addons/texture3d_visualizer/visualizer.gdshader#L5) to remove any texel approximation/smoothing.
+**A:** Swap `filter_linear_mipmap` for `filter_nearest_mipmap` in [`visualizer.gdshader`](/addons/texture3d_visualizer/visualizer.gdshader#L7) to remove any texel approximation/smoothing.
 
 </details>
 
