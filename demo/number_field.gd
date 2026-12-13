@@ -9,8 +9,7 @@ extends Range
 	set(value):
 		label = value
 		if is_node_ready():
-			spin_box.accessibility_name = label
-			slider.accessibility_name = label + " slider"
+			update_accessibility_names()
 
 @onready var layout: Container = $Layout
 @onready var spin_box: SpinBox = %SpinBox
@@ -22,8 +21,13 @@ func _ready() -> void:
 	share(slider)
 	layout.minimum_size_changed.connect(update_minimum_size)
 	update_minimum_size()
-	label = label
+	update_accessibility_names()
 
 
 func _get_minimum_size() -> Vector2:
 	return layout.get_combined_minimum_size() if is_node_ready() else Vector2.ZERO
+
+
+func update_accessibility_names() -> void:
+	spin_box.accessibility_name = label
+	slider.accessibility_name = label + " slider"

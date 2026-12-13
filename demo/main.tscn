@@ -5,16 +5,10 @@
 [ext_resource type="Script" uid="uid://desvyjo6ktybc" path="res://demo/camera_orbit.gd" id="2_og208"]
 [ext_resource type="Material" uid="uid://wdu5t7jxdsp6" path="res://addons/texture3d_visualizer/resources/wireframe_material.tres" id="4_f8mb2"]
 [ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://addons/texture3d_visualizer/resources/cellular_noise_3d.tres" id="4_wrxtx"]
-[ext_resource type="BoxMesh" path="res://addons/texture3d_visualizer/resources/box_mesh.tres" id="5_f8mb2"]
+[ext_resource type="BoxMesh" uid="uid://bx0uxo031ovt1" path="res://addons/texture3d_visualizer/resources/box_mesh.tres" id="5_f8mb2"]
 [ext_resource type="Script" uid="uid://brrj5rwdl44ey" path="res://addons/texture3d_visualizer/texture3d_visualizer.gd" id="5_ykfgg"]
-[ext_resource type="Texture2D" uid="uid://1lncdkj0i16o" path="res://demo/icons/pause.svg" id="6_s263n"]
-[ext_resource type="Texture2D" uid="uid://m2fech43nkph" path="res://demo/icons/reset.svg" id="7_zlngv"]
-[ext_resource type="PackedScene" uid="uid://bisax1fxqarej" path="res://demo/help_button.tscn" id="8_w8g2k"]
-[ext_resource type="PackedScene" uid="uid://uqhntds256kw" path="res://demo/foldable_panel.tscn" id="15_tc1ld"]
-[ext_resource type="PackedScene" path="res://demo/scene_settings.tscn" id="16_ztt77"]
-[ext_resource type="PackedScene" uid="uid://dniq7dc630eps" path="res://demo/noise_texture_3d_settings.tscn" id="17_4a9w1"]
-[ext_resource type="PackedScene" uid="uid://gl6ksilnsb4c" path="res://demo/fast_noise_lite_settings.tscn" id="18_y8xot"]
-[ext_resource type="PackedScene" uid="uid://ccuhu58msjtrv" path="res://demo/fps_counter.tscn" id="19_k2m7d"]
+[ext_resource type="PackedScene" uid="uid://bkpb3sdg2lb86" path="res://demo/ui.tscn" id="9_r3n8w"]
+[ext_resource type="PackedScene" uid="uid://bln4pyv0sko5c" path="res://demo/edit_queue.tscn" id="10_d5h2t"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_top_color = Color(0.043137256, 0.05882353, 0.07058824, 1)
@@ -40,25 +34,14 @@ shader_parameter/translation = 0
 shader_parameter/lod_bias = 0.0
 shader_parameter/alpha_thickness = 0.04
 
-[sub_resource type="FoldableGroup" id="FoldableGroup_2i1d2"]
-resource_local_to_scene = false
-allow_folding_all = true
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_1bvp3"]
-
-[sub_resource type="InputEventKey" id="InputEventKey_hhi4q"]
-keycode = 32
-
-[sub_resource type="Shortcut" id="Shortcut_pq6wb"]
-events = [SubResource("InputEventKey_hhi4q")]
-
 [node name="Main" type="Node3D" unique_id=155646952]
 script = ExtResource("1_h2yge")
+mesh_sizes = PackedVector3Array(5, 5, 5, 5, 1, 2.5)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1307967352]
 environment = SubResource("Environment_h2yge")
 
-[node name="Box" type="MeshInstance3D" parent="." unique_id=572450824]
+[node name="Texture3DVisualizer" type="MeshInstance3D" parent="." unique_id=378023004]
 unique_name_in_owner = true
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_4bnku")
@@ -76,429 +59,23 @@ script = ExtResource("2_og208")
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1351834460]
 transform = Transform3D(1, 0, 0, 0, 0.9020888, 0.4315505, 0, -0.4315505, 0.9020888, 0, 4.7670045, 9.937099)
 
-[node name="UI" type="Control" parent="." unique_id=699363498]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 24.0
-offset_right = -24.0
-offset_bottom = -24.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="TopLeft" type="VBoxContainer" parent="UI" unique_id=401982398 groups=["hideable"]]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 167.0
-grow_vertical = 2
-size_flags_horizontal = 0
-mouse_filter = 2
-
-[node name="Animate" type="CheckBox" parent="UI/TopLeft" unique_id=1777322568]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 0
-accessibility_name = "Animate toggle"
-button_pressed = true
-text = "Animate"
-
-[node name="Scene" parent="UI/TopLeft" unique_id=1290548526 instance=ExtResource("15_tc1ld")]
-unique_name_in_owner = true
-layout_mode = 2
-accessibility_name = "Scene"
-folded = true
-title = "Scene"
-foldable_group = SubResource("FoldableGroup_2i1d2")
-
-[node name="Scroll" parent="UI/TopLeft/Scene" index="0" unique_id=1761206651]
-visible = false
-
-[node name="SceneSettings" parent="UI/TopLeft/Scene/Scroll/MarginContainer" parent_id_path=PackedInt32Array(1290548526, 872190223) index="0" unique_id=1390235864 instance=ExtResource("16_ztt77")]
+[node name="UI" parent="." unique_id=1813090237 instance=ExtResource("9_r3n8w")]
 unique_name_in_owner = true
 
-[node name="LodBiasField" parent="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings/LodBias" index="1"]
-process_mode = 0
-process_priority = 0
-process_physics_priority = 0
-process_thread_group = 0
-physics_interpolation_mode = 2
-auto_translate_mode = 0
-editor_description = ""
-visible = true
-modulate = Color(1, 1, 1, 1)
-self_modulate = Color(1, 1, 1, 1)
-show_behind_parent = false
-top_level = false
-clip_children = 0
-oversampling_with_scale = 0
-light_mask = 1
-visibility_layer = 1
-z_index = 0
-z_as_relative = true
-y_sort_enabled = false
-texture_filter = 0
-texture_repeat = 0
-material = null
-use_parent_material = false
-custom_minimum_size = Vector2(0, 0)
-custom_maximum_size = Vector2(-1, -1)
-propagate_maximum_size = false
-clip_contents = false
-size_flags_horizontal = 1
-size_flags_vertical = 1
-size_flags_stretch_ratio = 1.0
-offset_transform_enabled = false
-offset_transform_position = Vector2(0, 0)
-offset_transform_position_ratio = Vector2(0, 0)
-offset_transform_scale = Vector2(1, 1)
-offset_transform_rotation = 0.0
-offset_transform_pivot = Vector2(0, 0)
-offset_transform_pivot_ratio = Vector2(0.5, 0.5)
-offset_transform_visual_only = true
-localize_numeral_system = true
-layout_direction = 0
-translation_context = &""
-tooltip_text = ""
-tooltip_auto_translate_mode = 0
-focus_neighbor_left = NodePath("")
-focus_neighbor_top = NodePath("")
-focus_neighbor_right = NodePath("")
-focus_neighbor_bottom = NodePath("")
-focus_next = NodePath("")
-focus_previous = NodePath("")
-focus_mode = 0
-focus_behavior_recursive = 0
-mouse_filter = 0
-mouse_behavior_recursive = 0
-mouse_force_pass_scroll_events = true
-mouse_default_cursor_shape = 0
-accessibility_name = ""
-accessibility_description = ""
-accessibility_live = 0
-accessibility_controls_nodes = Array[NodePath]([])
-accessibility_described_by_nodes = Array[NodePath]([])
-accessibility_labeled_by_nodes = Array[NodePath]([])
-accessibility_flow_to_nodes = Array[NodePath]([])
-theme = null
-theme_type_variation = &""
-page = 0.0
-value = 0.0
-exp_edit = false
-rounded = false
-allow_greater = false
-allow_lesser = false
-
-[node name="AlphaThicknessField" parent="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings/AlphaThickness" index="1"]
-process_mode = 0
-process_priority = 0
-process_physics_priority = 0
-process_thread_group = 0
-physics_interpolation_mode = 2
-auto_translate_mode = 0
-editor_description = ""
-visible = true
-modulate = Color(1, 1, 1, 1)
-self_modulate = Color(1, 1, 1, 1)
-show_behind_parent = false
-top_level = false
-clip_children = 0
-oversampling_with_scale = 0
-light_mask = 1
-visibility_layer = 1
-z_index = 0
-z_as_relative = true
-y_sort_enabled = false
-texture_filter = 0
-texture_repeat = 0
-material = null
-use_parent_material = false
-custom_minimum_size = Vector2(0, 0)
-custom_maximum_size = Vector2(-1, -1)
-propagate_maximum_size = false
-clip_contents = false
-size_flags_horizontal = 1
-size_flags_vertical = 1
-size_flags_stretch_ratio = 1.0
-offset_transform_enabled = false
-offset_transform_position = Vector2(0, 0)
-offset_transform_position_ratio = Vector2(0, 0)
-offset_transform_scale = Vector2(1, 1)
-offset_transform_rotation = 0.0
-offset_transform_pivot = Vector2(0, 0)
-offset_transform_pivot_ratio = Vector2(0.5, 0.5)
-offset_transform_visual_only = true
-localize_numeral_system = true
-layout_direction = 0
-translation_context = &""
-tooltip_text = ""
-tooltip_auto_translate_mode = 0
-focus_neighbor_left = NodePath("")
-focus_neighbor_top = NodePath("")
-focus_neighbor_right = NodePath("")
-focus_neighbor_bottom = NodePath("")
-focus_next = NodePath("")
-focus_previous = NodePath("")
-focus_mode = 0
-focus_behavior_recursive = 0
-mouse_filter = 0
-mouse_behavior_recursive = 0
-mouse_force_pass_scroll_events = true
-mouse_default_cursor_shape = 0
-accessibility_name = ""
-accessibility_description = ""
-accessibility_live = 0
-accessibility_controls_nodes = Array[NodePath]([])
-accessibility_described_by_nodes = Array[NodePath]([])
-accessibility_labeled_by_nodes = Array[NodePath]([])
-accessibility_flow_to_nodes = Array[NodePath]([])
-theme = null
-theme_type_variation = &""
-page = 0.0
-rounded = false
-allow_greater = false
-allow_lesser = false
-
-[node name="FieldOfViewField" parent="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings/FieldOfView" index="1"]
-process_mode = 0
-process_priority = 0
-process_physics_priority = 0
-process_thread_group = 0
-physics_interpolation_mode = 2
-auto_translate_mode = 0
-editor_description = ""
-visible = true
-modulate = Color(1, 1, 1, 1)
-self_modulate = Color(1, 1, 1, 1)
-show_behind_parent = false
-top_level = false
-clip_children = 0
-oversampling_with_scale = 0
-light_mask = 1
-visibility_layer = 1
-z_index = 0
-z_as_relative = true
-y_sort_enabled = false
-texture_filter = 0
-texture_repeat = 0
-material = null
-use_parent_material = false
-custom_minimum_size = Vector2(0, 0)
-custom_maximum_size = Vector2(-1, -1)
-propagate_maximum_size = false
-clip_contents = false
-size_flags_horizontal = 1
-size_flags_vertical = 1
-size_flags_stretch_ratio = 1.0
-offset_transform_enabled = false
-offset_transform_position = Vector2(0, 0)
-offset_transform_position_ratio = Vector2(0, 0)
-offset_transform_scale = Vector2(1, 1)
-offset_transform_rotation = 0.0
-offset_transform_pivot = Vector2(0, 0)
-offset_transform_pivot_ratio = Vector2(0.5, 0.5)
-offset_transform_visual_only = true
-localize_numeral_system = true
-layout_direction = 0
-translation_context = &""
-tooltip_text = ""
-tooltip_auto_translate_mode = 0
-focus_neighbor_left = NodePath("")
-focus_neighbor_top = NodePath("")
-focus_neighbor_right = NodePath("")
-focus_neighbor_bottom = NodePath("")
-focus_next = NodePath("")
-focus_previous = NodePath("")
-focus_mode = 0
-focus_behavior_recursive = 0
-mouse_filter = 0
-mouse_behavior_recursive = 0
-mouse_force_pass_scroll_events = true
-mouse_default_cursor_shape = 0
-accessibility_name = ""
-accessibility_description = ""
-accessibility_live = 0
-accessibility_controls_nodes = Array[NodePath]([])
-accessibility_described_by_nodes = Array[NodePath]([])
-accessibility_labeled_by_nodes = Array[NodePath]([])
-accessibility_flow_to_nodes = Array[NodePath]([])
-theme = null
-theme_type_variation = &""
-step = 1.0
-page = 0.0
-exp_edit = false
-rounded = false
-allow_greater = false
-allow_lesser = false
-
-[node name="NoiseTexture3D" parent="UI/TopLeft" unique_id=48201465 instance=ExtResource("15_tc1ld")]
+[node name="EditQueue" parent="." unique_id=467082941 instance=ExtResource("10_d5h2t")]
 unique_name_in_owner = true
-layout_mode = 2
-accessibility_name = "NoiseTexture3D"
-title = "NoiseTexture3D"
-foldable_group = SubResource("FoldableGroup_2i1d2")
 
-[node name="NoiseTexture3DSettings" parent="UI/TopLeft/NoiseTexture3D/Scroll/MarginContainer" parent_id_path=PackedInt32Array(48201465, 872190223) index="0" unique_id=1162794445 instance=ExtResource("17_4a9w1")]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="FastNoiseLite" parent="UI/TopLeft" unique_id=1698605949 instance=ExtResource("15_tc1ld")]
-unique_name_in_owner = true
-layout_mode = 2
-accessibility_name = "FastNoiseLite"
-folded = true
-title = "FastNoiseLite"
-foldable_group = SubResource("FoldableGroup_2i1d2")
-
-[node name="Scroll" parent="UI/TopLeft/FastNoiseLite" index="0" unique_id=1761206651]
-visible = false
-
-[node name="NoiseProperties" parent="UI/TopLeft/FastNoiseLite/Scroll/MarginContainer" parent_id_path=PackedInt32Array(1698605949, 872190223) index="0" unique_id=482959982 instance=ExtResource("18_y8xot")]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="Generating" type="ProgressBar" parent="UI" unique_id=1352634454]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -88.0
-offset_right = 88.0
-offset_bottom = 27.0
-grow_horizontal = 2
-size_flags_horizontal = 4
-accessibility_name = "Generating noise"
-accessibility_live = 1
-indeterminate = true
-editor_preview_indeterminate = true
-
-[node name="Label" type="Label" parent="UI/Generating" unique_id=1398579069]
-layout_mode = 0
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -67.5
-offset_right = 67.5
-offset_bottom = 23.0
-grow_horizontal = 2
-text = "Generating Noise..."
-
-[node name="NoisePresets" type="HBoxContainer" parent="UI" unique_id=932685812 groups=["hideable"]]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -99.5
-offset_top = -31.0
-offset_right = 99.5
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_horizontal = 4
-size_flags_vertical = 8
-mouse_filter = 2
-
-[node name="Button0" type="Button" parent="UI/NoisePresets" unique_id=1890723883]
-layout_mode = 2
-accessibility_name = "Perlin noise preset"
-toggle_mode = true
-button_group = SubResource("ButtonGroup_1bvp3")
-text = "Perlin"
-
-[node name="Button1" type="Button" parent="UI/NoisePresets" unique_id=1861687004]
-layout_mode = 2
-accessibility_name = "Simplex noise preset"
-toggle_mode = true
-button_group = SubResource("ButtonGroup_1bvp3")
-text = "Simplex"
-
-[node name="Button2" type="Button" parent="UI/NoisePresets" unique_id=153944829]
-layout_mode = 2
-accessibility_name = "Cellular noise preset"
-toggle_mode = true
-button_pressed = true
-button_group = SubResource("ButtonGroup_1bvp3")
-text = "Cellular"
-
-[node name="FpsCounter" parent="UI" unique_id=1847203961 groups=["hideable"] instance=ExtResource("19_k2m7d")]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -80.0
-offset_bottom = 46.0
-grow_horizontal = 0
-
-[node name="BottomRight" type="HBoxContainer" parent="UI" unique_id=439926340]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -72.0
-offset_top = -31.0
-grow_horizontal = 0
-grow_vertical = 0
-size_flags_horizontal = 8
-size_flags_vertical = 8
-mouse_filter = 2
-alignment = 2
-
-[node name="PlayPause" type="Button" parent="UI/BottomRight" unique_id=1726539557 groups=["hideable"]]
-unique_name_in_owner = true
-layout_mode = 2
-tooltip_text = "Play/pause rotation"
-focus_mode = 0
-accessibility_name = "Play/pause rotation"
-toggle_mode = true
-shortcut = SubResource("Shortcut_pq6wb")
-icon = ExtResource("6_s263n")
-
-[node name="Reset" type="Button" parent="UI/BottomRight" unique_id=1634965395 groups=["hideable"]]
-layout_mode = 2
-tooltip_text = "Reset zoom"
-focus_mode = 0
-accessibility_name = "Reset zoom"
-icon = ExtResource("7_zlngv")
-
-[node name="Help" parent="UI/BottomRight" unique_id=1688461765 instance=ExtResource("8_w8g2k")]
-layout_mode = 2
-tooltip_text = "[ul]Drag: orbit
-Mouse wheel: zoom
-Space: play/pause rotation
-H: hide/show UI[/ul]"
-accessibility_name = "Controls help"
-
-[node name="Debounce" type="Timer" parent="." unique_id=1227944346]
-unique_name_in_owner = true
-wait_time = 0.3
-one_shot = true
-
-[connection signal="item_selected" from="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings/Shape/ShapeOption" to="." method="_on_shape_item_selected"]
-[connection signal="value_changed" from="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings/LodBias/LodBiasField" to="." method="_on_lod_bias_value_changed"]
-[connection signal="value_changed" from="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings/AlphaThickness/AlphaThicknessField" to="." method="_on_alpha_thickness_value_changed"]
-[connection signal="value_changed" from="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings/FieldOfView/FieldOfViewField" to="CameraPivot/Camera3D" method="set_fov"]
-[connection signal="item_selected" from="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings/AxisOrder/AxisOrderOption" to="." method="_on_axis_order_item_selected"]
-[connection signal="toggled" from="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings/Wireframe" to="." method="_on_wireframe_toggled"]
-[connection signal="item_selected" from="UI/TopLeft/NoiseTexture3D/Scroll/MarginContainer/NoiseTexture3DSettings/Resolution/ResolutionOption" to="." method="_on_resolution_item_selected"]
-[connection signal="item_selected" from="UI/TopLeft/NoiseTexture3D/Scroll/MarginContainer/NoiseTexture3DSettings/ColourRamp/ColourRampOption" to="." method="_on_colour_ramp_item_selected"]
-[connection signal="pressed" from="UI/NoisePresets/Button0" to="." method="apply_preset" binds= [0]]
-[connection signal="pressed" from="UI/NoisePresets/Button1" to="." method="apply_preset" binds= [1]]
-[connection signal="pressed" from="UI/NoisePresets/Button2" to="." method="apply_preset" binds= [2]]
-[connection signal="toggled" from="UI/BottomRight/PlayPause" to="." method="_on_play_pause_toggled"]
-[connection signal="pressed" from="UI/BottomRight/Reset" to="CameraPivot" method="reset_zoom"]
-[connection signal="timeout" from="Debounce" to="." method="apply_pending_edits"]
-
-[editable path="UI/TopLeft/Scene"]
-[editable path="UI/TopLeft/Scene/Scroll/MarginContainer/SceneSettings"]
-[editable path="UI/TopLeft/NoiseTexture3D"]
-[editable path="UI/TopLeft/NoiseTexture3D/Scroll/MarginContainer/NoiseTexture3DSettings"]
-[editable path="UI/TopLeft/FastNoiseLite"]
+[connection signal="auto_update_toggled" from="UI" to="EditQueue" method="set_auto_apply"]
+[connection signal="debounce_changed" from="UI" to="EditQueue" method="set_delay"]
+[connection signal="edited" from="UI" to="EditQueue" method="queue"]
+[connection signal="fov_changed" from="UI" to="CameraPivot/Camera3D" method="set_fov"]
+[connection signal="preset_selected" from="UI" to="." method="apply_preset"]
+[connection signal="resolution_selected" from="UI" to="." method="set_resolution"]
+[connection signal="rotation_paused" from="UI" to="." method="set_rotation_paused"]
+[connection signal="shape_selected" from="UI" to="." method="set_shape"]
+[connection signal="uniform_changed" from="UI" to="." method="set_uniform"]
+[connection signal="update_requested" from="UI" to="EditQueue" method="apply"]
+[connection signal="wireframe_toggled" from="UI" to="." method="set_wireframe"]
+[connection signal="zoom_reset" from="UI" to="CameraPivot" method="reset_zoom"]
+[connection signal="applied" from="EditQueue" to="." method="_on_edit_queue_applied"]
+[connection signal="pending_changed" from="EditQueue" to="UI" method="set_edits_pending"]

@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://bkpb3sdg2lb86"]
+
+[ext_resource type="Script" uid="uid://biy1rusetnwem" path="res://demo/ui.gd" id="1_k4m2q"]
+[ext_resource type="Texture2D" uid="uid://1lncdkj0i16o" path="res://demo/icons/pause.svg" id="2_x7n3c"]
+[ext_resource type="Texture2D" uid="uid://m2fech43nkph" path="res://demo/icons/reset.svg" id="3_p9w1e"]
+[ext_resource type="PackedScene" uid="uid://bisax1fxqarej" path="res://demo/help_button.tscn" id="4_b6t8r"]
+[ext_resource type="PackedScene" uid="uid://uqhntds256kw" path="res://demo/foldable_panel.tscn" id="5_j2h5v"]
+[ext_resource type="PackedScene" uid="uid://f48td12e7gj6" path="res://demo/scene_settings.tscn" id="6_q8d4n"]
+[ext_resource type="PackedScene" uid="uid://dniq7dc630eps" path="res://demo/noise_texture_3d_settings.tscn" id="7_m3y6k"]
+[ext_resource type="PackedScene" uid="uid://gl6ksilnsb4c" path="res://demo/fast_noise_lite_settings.tscn" id="8_f1s9u"]
+[ext_resource type="PackedScene" uid="uid://ccuhu58msjtrv" path="res://demo/fps_counter.tscn" id="9_w5c2a"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_r7k2p"]
+
+[sub_resource type="FoldableGroup" id="FoldableGroup_h3x8m"]
+resource_local_to_scene = false
+allow_folding_all = true
+
+[sub_resource type="FoldableGroup" id="FoldableGroup_v6q1d"]
+resource_local_to_scene = false
+allow_folding_all = true
+
+[node name="UI" type="CanvasLayer" unique_id=342122505]
+script = ExtResource("1_k4m2q")
+preset_group = SubResource("ButtonGroup_r7k2p")
+
+[node name="Margin" type="Control" parent="." unique_id=650702866]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="VBoxContainer" parent="Margin" unique_id=1604792515 groups=["hideable"]]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 167.0
+grow_vertical = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="NoisePresets" type="HBoxContainer" parent="Margin/TopLeft" unique_id=1837889285]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="Button0" type="Button" parent="Margin/TopLeft/NoisePresets" unique_id=1236288476]
+layout_mode = 2
+accessibility_name = "Perlin noise preset"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_r7k2p")
+text = "Perlin"
+
+[node name="Button1" type="Button" parent="Margin/TopLeft/NoisePresets" unique_id=810018798]
+layout_mode = 2
+accessibility_name = "Simplex noise preset"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_r7k2p")
+text = "Simplex"
+
+[node name="Button2" type="Button" parent="Margin/TopLeft/NoisePresets" unique_id=1715980493]
+layout_mode = 2
+accessibility_name = "Cellular noise preset"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_r7k2p")
+text = "Cellular"
+
+[node name="NoiseTexture3D" parent="Margin/TopLeft" unique_id=933935385 node_paths=PackedStringArray("content") instance=ExtResource("5_j2h5v")]
+unique_name_in_owner = true
+layout_mode = 2
+accessibility_name = "NoiseTexture3D"
+folded = true
+title = "NoiseTexture3D"
+foldable_group = SubResource("FoldableGroup_h3x8m")
+content = NodePath("Scroll/MarginContainer")
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/TopLeft/NoiseTexture3D" unique_id=2052882992]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Margin/TopLeft/NoiseTexture3D/Scroll" unique_id=243573219]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="NoiseTexture3DSettings" parent="Margin/TopLeft/NoiseTexture3D/Scroll/MarginContainer" unique_id=1569059427 instance=ExtResource("7_m3y6k")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FastNoiseLite" parent="Margin/TopLeft" unique_id=1628997501 node_paths=PackedStringArray("content") instance=ExtResource("5_j2h5v")]
+unique_name_in_owner = true
+layout_mode = 2
+accessibility_name = "FastNoiseLite"
+folded = true
+title = "FastNoiseLite"
+foldable_group = SubResource("FoldableGroup_h3x8m")
+content = NodePath("Scroll/MarginContainer")
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/TopLeft/FastNoiseLite" unique_id=885237861]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Margin/TopLeft/FastNoiseLite/Scroll" unique_id=975179026]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="FastNoiseLiteSettings" parent="Margin/TopLeft/FastNoiseLite/Scroll/MarginContainer" unique_id=2136719043 instance=ExtResource("8_f1s9u")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TopRight" type="VBoxContainer" parent="Margin" unique_id=943149597 groups=["hideable"]]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -167.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+
+[node name="FpsCounter" parent="Margin/TopRight" unique_id=1901776809 instance=ExtResource("9_w5c2a")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Scene" parent="Margin/TopRight" unique_id=254092820 node_paths=PackedStringArray("content") instance=ExtResource("5_j2h5v")]
+layout_mode = 2
+size_flags_horizontal = 8
+accessibility_name = "Scene"
+folded = true
+title = "Scene"
+foldable_group = SubResource("FoldableGroup_v6q1d")
+content = NodePath("Scroll/MarginContainer")
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/TopRight/Scene" unique_id=790798849]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Margin/TopRight/Scene/Scroll" unique_id=430546495]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="SceneSettings" parent="Margin/TopRight/Scene/Scroll/MarginContainer" unique_id=1452827566 instance=ExtResource("6_q8d4n")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Generating" type="ProgressBar" parent="Margin" unique_id=1577735402]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -88.0
+offset_right = 88.0
+offset_bottom = 27.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+accessibility_name = "Generating noise"
+accessibility_live = 1
+indeterminate = true
+editor_preview_indeterminate = true
+
+[node name="Label" type="Label" parent="Margin/Generating" unique_id=1500972985]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -67.5
+offset_right = 67.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Generating Noise..."
+
+[node name="Update" type="Button" parent="Margin" unique_id=650510431 groups=["hideable"]]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -31.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+disabled = true
+text = "Update"
+
+[node name="BottomRight" type="HBoxContainer" parent="Margin" unique_id=1691194534]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -72.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+mouse_filter = 2
+alignment = 2
+
+[node name="PlayPause" type="Button" parent="Margin/BottomRight" unique_id=369429780 groups=["hideable"]]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Play/pause rotation"
+focus_mode = 0
+accessibility_name = "Play/pause rotation"
+toggle_mode = true
+icon = ExtResource("2_x7n3c")
+
+[node name="Reset" type="Button" parent="Margin/BottomRight" unique_id=689742075 groups=["hideable"]]
+layout_mode = 2
+tooltip_text = "Reset zoom"
+focus_mode = 0
+accessibility_name = "Reset zoom"
+icon = ExtResource("3_p9w1e")
+
+[node name="Help" parent="Margin/BottomRight" unique_id=1482890875 instance=ExtResource("4_b6t8r")]
+layout_mode = 2
+tooltip_text = "[ul]Drag: orbit
+Mouse wheel: zoom
+Space: toggle rotation
+H: toggle UI
+Ctrl+Enter: manual update[/ul]"
+accessibility_name = "Controls help"
+
+[connection signal="pressed" from="Margin/TopLeft/NoisePresets/Button0" to="." method="_on_preset_pressed" binds= [0]]
+[connection signal="pressed" from="Margin/TopLeft/NoisePresets/Button1" to="." method="_on_preset_pressed" binds= [1]]
+[connection signal="pressed" from="Margin/TopLeft/NoisePresets/Button2" to="." method="_on_preset_pressed" binds= [2]]
+[connection signal="auto_update_toggled" from="Margin/TopRight/Scene/Scroll/MarginContainer/SceneSettings" to="." method="_on_auto_update_toggled"]
+[connection signal="pressed" from="Margin/Update" to="." method="_on_update_pressed"]
+[connection signal="toggled" from="Margin/BottomRight/PlayPause" to="." method="_on_play_pause_toggled"]
+[connection signal="pressed" from="Margin/BottomRight/Reset" to="." method="_on_reset_pressed"]

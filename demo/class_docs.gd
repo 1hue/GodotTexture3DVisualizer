@@ -30,11 +30,15 @@ static func load_descriptions(path: String) -> Dictionary[String, String]:
 		return descriptions
 
 	while parser.read() == OK:
-		if parser.get_node_type() != XMLParser.NODE_ELEMENT or parser.get_node_name() != "member":
+		var is_member_tag := parser.get_node_type() == XMLParser.NODE_ELEMENT and parser.get_node_name() == "member"
+		if not is_member_tag:
 			continue
+
 		var member: String = parser.get_named_attribute_value("name")
-		if parser.read() != OK or parser.get_node_type() != XMLParser.NODE_TEXT:
+		var has_text := parser.read() == OK and parser.get_node_type() == XMLParser.NODE_TEXT
+		if not has_text:
 			continue
+
 		var description: String = to_bbcode(parser.get_node_data())
 		if description:
 			descriptions[member] = description

@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://gl6ksilnsb4c"]
 
-[ext_resource type="PackedScene" path="res://demo/property_row.tscn" id="11_l6fyw"]
+[ext_resource type="Script" uid="uid://b7cqme8vid2ul" path="res://demo/settings_panel.gd" id="2_z1v7c"]
+[ext_resource type="PackedScene" uid="uid://dkqusdato3i4n" path="res://demo/property_row.tscn" id="11_l6fyw"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_nr33a"]
 
-[node name="NoiseProperties" type="VBoxContainer" unique_id=117359917]
+[node name="FastNoiseLiteSettings" type="VBoxContainer" unique_id=117359917]
 theme_override_constants/separation = 16
+script = ExtResource("2_z1v7c")
 
 [node name="NoiseType" parent="." unique_id=1035482652 instance=ExtResource("11_l6fyw")]
 layout_mode = 2
@@ -121,3 +123,24 @@ property = "domain_warp_fractal_lacunarity"
 layout_mode = 2
 resource = SubResource("FastNoiseLite_nr33a")
 property = "domain_warp_fractal_gain"
+
+[connection signal="edited" from="NoiseType" to="." method="_on_row_edited"]
+[connection signal="edited" from="Seed" to="." method="_on_row_edited"]
+[connection signal="edited" from="Frequency" to="." method="_on_row_edited"]
+[connection signal="edited" from="FractalType" to="." method="_on_row_edited"]
+[connection signal="edited" from="FractalOctaves" to="." method="_on_row_edited"]
+[connection signal="edited" from="FractalLacunarity" to="." method="_on_row_edited"]
+[connection signal="edited" from="FractalGain" to="." method="_on_row_edited"]
+[connection signal="edited" from="FractalWeightedStrength" to="." method="_on_row_edited"]
+[connection signal="edited" from="FractalPingPongStrength" to="." method="_on_row_edited"]
+[connection signal="edited" from="CellularDistanceFunction" to="." method="_on_row_edited"]
+[connection signal="edited" from="CellularJitter" to="." method="_on_row_edited"]
+[connection signal="edited" from="CellularReturnType" to="." method="_on_row_edited"]
+[connection signal="edited" from="DomainWarpEnabled" to="." method="_on_row_edited"]
+[connection signal="edited" from="DomainWarpType" to="." method="_on_row_edited"]
+[connection signal="edited" from="DomainWarpAmplitude" to="." method="_on_row_edited"]
+[connection signal="edited" from="DomainWarpFrequency" to="." method="_on_row_edited"]
+[connection signal="edited" from="DomainWarpFractalType" to="." method="_on_row_edited"]
+[connection signal="edited" from="DomainWarpFractalOctaves" to="." method="_on_row_edited"]
+[connection signal="edited" from="DomainWarpFractalLacunarity" to="." method="_on_row_edited"]
+[connection signal="edited" from="DomainWarpFractalGain" to="." method="_on_row_edited"]

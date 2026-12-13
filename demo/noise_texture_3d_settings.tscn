@@ -1,27 +1,91 @@
 [gd_scene format=3 uid="uid://dniq7dc630eps"]
 
 [ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://addons/texture3d_visualizer/resources/cellular_noise_3d.tres" id="4_wrxtx"]
+[ext_resource type="Script" uid="uid://c3lfe6110pgau" path="res://demo/color_ramp_editor.gd" id="6_g8k3w"]
+[ext_resource type="Gradient" uid="uid://excxeju523ty" path="res://demo/resources/gradient_01.tres" id="6_tyykh"]
+[ext_resource type="Gradient" uid="uid://k0mvx6friwnc" path="res://demo/resources/gradient_02.tres" id="7_n5r2x"]
+[ext_resource type="Gradient" uid="uid://b5jekrdsgckjo" path="res://demo/resources/gradient_03.tres" id="8_c9m6t"]
 [ext_resource type="PackedScene" uid="uid://bisax1fxqarej" path="res://demo/help_button.tscn" id="8_guwsh"]
 [ext_resource type="Texture2D" uid="uid://c6ucnwohdh6q0" path="res://demo/icons/warning.svg" id="9_h7zab"]
-[ext_resource type="PackedScene" path="res://demo/property_row.tscn" id="11_lnpp2"]
-[ext_resource type="Gradient" uid="uid://k0mvx6friwnc" path="res://demo/resources/gradient_02.tres" id="12_z02ba"]
-[ext_resource type="Gradient" path="res://demo/resources/gradient_03.tres" id="13_c3ovv"]
-[ext_resource type="Gradient" uid="uid://excxeju523ty" path="res://demo/resources/gradient_01.tres" id="14_qmmkn"]
+[ext_resource type="Gradient" uid="uid://bxksrxu1uc086" path="res://demo/resources/gradient_07.tres" id="9_nqthw"]
+[ext_resource type="Script" uid="uid://pb06boia1pld" path="res://demo/noise_texture_3d_settings.gd" id="9_y2p4h"]
+[ext_resource type="Gradient" uid="uid://hrnbshxgi5is" path="res://demo/resources/gradient_04.tres" id="10_xymjr"]
+[ext_resource type="Gradient" uid="uid://b2a0kgbyvyqyh" path="res://demo/resources/gradient_05.tres" id="11_3x0y3"]
+[ext_resource type="PackedScene" uid="uid://dkqusdato3i4n" path="res://demo/property_row.tscn" id="11_lnpp2"]
+[ext_resource type="Gradient" uid="uid://cl0fthxhk2cyq" path="res://demo/resources/gradient_06.tres" id="12_jylf6"]
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2uxyw"]
-gradient = ExtResource("12_z02ba")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u3f8q"]
+gradient = ExtResource("7_n5r2x")
 height = 16
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_9fr6f"]
-gradient = ExtResource("13_c3ovv")
-height = 16
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skenp"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_piggw"]
-gradient = ExtResource("14_qmmkn")
-height = 16
+[sub_resource type="Gradient" id="Gradient_m8j2v"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_krg87"]
+gradient = SubResource("Gradient_m8j2v")
 
 [node name="NoiseTexture3DSettings" type="VBoxContainer" unique_id=1491964695]
 theme_override_constants/separation = 16
+script = ExtResource("9_y2p4h")
+
+[node name="ColorRamp" type="VBoxContainer" parent="." unique_id=994020170]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("6_g8k3w")
+presets = Array[Gradient]([ExtResource("6_tyykh"), ExtResource("7_n5r2x"), ExtResource("8_c9m6t"), ExtResource("10_xymjr"), ExtResource("11_3x0y3"), ExtResource("12_jylf6"), ExtResource("9_nqthw")])
+
+[node name="Label" type="Label" parent="ColorRamp" unique_id=93417895]
+layout_mode = 2
+text = "Color Ramp"
+
+[node name="PresetOption" type="OptionButton" parent="ColorRamp" unique_id=2114967023]
+unique_name_in_owner = true
+layout_mode = 2
+accessibility_name = "Color ramp preset"
+icon_alignment = 2
+selected = 0
+item_count = 1
+popup/item_0/text = "gradient_02"
+popup/item_0/icon = SubResource("GradientTexture2D_u3f8q")
+popup/item_0/id = 0
+
+[node name="PreviewRow" type="HBoxContainer" parent="ColorRamp" unique_id=1281771142]
+layout_mode = 2
+
+[node name="Border" type="PanelContainer" parent="ColorRamp/PreviewRow" unique_id=1846661746]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_skenp")
+
+[node name="Preview" type="TextureRect" parent="ColorRamp/PreviewRow/Border" unique_id=743718851]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = SubResource("GradientTexture2D_krg87")
+expand_mode = 1
+
+[node name="AddStop" type="Button" parent="ColorRamp/PreviewRow" unique_id=1942355196]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "Add stop"
+accessibility_name = "Add stop"
+text = "+"
+
+[node name="Stops" type="VBoxContainer" parent="ColorRamp" unique_id=220979587]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="Resolution" type="VBoxContainer" parent="." unique_id=977894537]
 layout_mode = 2
@@ -37,7 +101,8 @@ text = "Resolution (width)"
 
 [node name="Warning" parent="Resolution/Header" unique_id=1866276600 instance=ExtResource("8_guwsh")]
 layout_mode = 2
-tooltip_text = "Noise is generated on the CPU, and the cost scales cubically, so tread carefully here. RGBA8 is 4 bytes per texel:
+tooltip_text = "Noise is generated on the CPU and the cost scales cubically so tread carefully here.
+RGBA8 is 4 bytes per texel:
 [ul]128px = 8MiB
 256px = 64MiB
 512px = 512MiB[/ul]"
@@ -62,30 +127,7 @@ popup/item_3/id = 256
 popup/item_4/text = "512px"
 popup/item_4/id = 512
 
-[node name="ColourRamp" type="VBoxContainer" parent="." unique_id=1607038878]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="ColourRamp" unique_id=807253952]
-layout_mode = 2
-text = "Colour ramp"
-
-[node name="ColourRampOption" type="OptionButton" parent="ColourRamp" unique_id=1606915587]
-unique_name_in_owner = true
-layout_mode = 2
-accessibility_name = "Colour ramp"
-item_count = 3
-popup/item_0/text = "Blue mint"
-popup/item_0/icon = SubResource("GradientTexture2D_2uxyw")
-popup/item_0/id = 0
-popup/item_1/text = "Sky blue"
-popup/item_1/icon = SubResource("GradientTexture2D_9fr6f")
-popup/item_1/id = 1
-popup/item_2/text = "Blue green"
-popup/item_2/icon = SubResource("GradientTexture2D_piggw")
-popup/item_2/id = 2
-
 [node name="TextureProperties" type="VBoxContainer" parent="." unique_id=775443791]
-unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 16
 
@@ -108,3 +150,12 @@ property = "normalize"
 layout_mode = 2
 resource = ExtResource("4_wrxtx")
 property = "seamless_blend_skirt"
+
+[connection signal="edited" from="ColorRamp" to="." method="_on_row_edited" binds= [0.8]]
+[connection signal="item_selected" from="ColorRamp/PresetOption" to="ColorRamp" method="_on_preset_item_selected"]
+[connection signal="pressed" from="ColorRamp/PreviewRow/AddStop" to="ColorRamp" method="_on_add_stop_pressed"]
+[connection signal="item_selected" from="Resolution/ResolutionOption" to="." method="_on_resolution_item_selected"]
+[connection signal="edited" from="TextureProperties/Seamless" to="." method="_on_row_edited"]
+[connection signal="edited" from="TextureProperties/Invert" to="." method="_on_row_edited"]
+[connection signal="edited" from="TextureProperties/Normalize" to="." method="_on_row_edited"]
+[connection signal="edited" from="TextureProperties/SeamlessBlendSkirt" to="." method="_on_row_edited"]

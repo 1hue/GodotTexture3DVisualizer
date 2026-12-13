@@ -83,14 +83,16 @@ func build() -> void:
 			label.show()
 
 		TYPE_INT, TYPE_FLOAT:
+			var hint_type: PropertyHint = info.hint
+			var has_range := hint_type == PROPERTY_HINT_RANGE
 			number_field.set_block_signals(true)
 			number_field.step = 1.0 if info.type == TYPE_INT else 0.01
 			number_field.allow_greater = true
 			number_field.allow_lesser = true
 			number_field.exp_edit = false
-			number_field.slider.visible = info.hint == PROPERTY_HINT_RANGE
+			number_field.slider.visible = has_range
 
-			if info.hint == PROPERTY_HINT_RANGE:
+			if has_range:
 				var hint: PackedStringArray = info.hint_string.split(",")
 				number_field.min_value = float(hint[0])
 				number_field.max_value = float(hint[1])

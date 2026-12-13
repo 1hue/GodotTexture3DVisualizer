@@ -5,6 +5,7 @@ class_name CameraOrbit
 extends Node3D
 
 const SENSITIVITY := 0.01
+const SMOOTHING := 12.0
 const RETURN_SPEED := 0.7
 const ROTATION_SPEED := deg_to_rad(20)
 const MAX_PITCH := deg_to_rad(80.0)
@@ -25,14 +26,16 @@ var target_zoom := 1.0
 
 
 func _process(delta: float) -> void:
+	var smoothing := clampf(SMOOTHING * delta, 0.0, 1.0)
+
 	if is_dragging:
-		yaw = lerp_angle(yaw, target_yaw, clamp(12.0 * delta, 0.0, 1.0))
+		yaw = lerp_angle(yaw, target_yaw, smoothing)
 	elif not is_paused:
 		yaw += ROTATION_SPEED * delta
 		target_pitch = lerp(target_pitch, 0.0, clamp(RETURN_SPEED * delta, 0.0, 1.0))
 
-	pitch = lerp(pitch, target_pitch, clamp(12.0 * delta, 0.0, 1.0))
-	zoom = lerp(zoom, target_zoom, clamp(12.0 * delta, 0.0, 1.0))
+	pitch = lerp(pitch, target_pitch, smoothing)
+	zoom = lerp(zoom, target_zoom, smoothing)
 
 	rotation = Vector3(pitch, yaw, 0.0)
 	camera.position = camera_offset * zoom
@@ -42,16 +45,19 @@ func reset_zoom() -> void:
 	target_zoom = 1.0
 
 
-func _unhandled_input(event):
-	if event is InputEventMouseButton:
-		match event.button_index:
+func _unhandled_input(event: InputEvent) -> void:
+	var button := event as InputEventMouseButton
+	var motion := event as InputEventMouseMotion
+
+	if button:
+		match button.button_index:
 			MOUSE_BUTTON_LEFT:
-				is_dragging = event.is_pressed()
-			MOUSE_BUTTON_WHEEL_UP when event.is_pressed():
+				is_dragging = button.pressed
+			MOUSE_BUTTON_WHEEL_UP when button.pressed:
 				target_zoom *= ZOOM_STEP
-			MOUSE_BUTTON_WHEEL_DOWN when event.is_pressed():
+			MOUSE_BUTTON_WHEEL_DOWN when button.pressed:
 				target_zoom = min(target_zoom / ZOOM_STEP, MAX_ZOOM)
 
-	elif event is InputEventMouseMotion and is_dragging:
-		target_yaw -= event.relative.x * SENSITIVITY
-		target_pitch = clamp(target_pitch - event.relative.y * SENSITIVITY, -MAX_PITCH, MAX_PITCH)
+	elif motion and is_dragging:
+		target_yaw -= motion.relative.x * SENSITIVITY
+		target_pitch = clamp(target_pitch - motion.relative.y * SENSITIVITY, -MAX_PITCH, MAX_PITCH)
