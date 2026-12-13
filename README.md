@@ -112,9 +112,6 @@ The node serves as a starting point.
 
 None really. However, room for improvement:
 
-- Allow camera inside the cube.
-  - Render onto backfaces, inside the cube, instead of its outer surfaces.
-
 - Shadows and light. Currently unshaded.
 
 - Noise texture mipmaps.
