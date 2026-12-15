@@ -7,8 +7,8 @@
 [ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://addons/texture3d_visualizer/resources/cellular_noise_3d.tres" id="4_wrxtx"]
 [ext_resource type="BoxMesh" uid="uid://bx0uxo031ovt1" path="res://addons/texture3d_visualizer/resources/box_mesh.tres" id="5_f8mb2"]
 [ext_resource type="Script" uid="uid://brrj5rwdl44ey" path="res://addons/texture3d_visualizer/texture3d_visualizer.gd" id="5_ykfgg"]
+[ext_resource type="Script" uid="uid://or4b1v4or022" path="res://demo/edit_queue.gd" id="9_k2v7q"]
 [ext_resource type="PackedScene" uid="uid://bkpb3sdg2lb86" path="res://demo/ui.tscn" id="9_r3n8w"]
-[ext_resource type="PackedScene" uid="uid://bln4pyv0sko5c" path="res://demo/edit_queue.tscn" id="10_d5h2t"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_top_color = Color(0.043137256, 0.05882353, 0.07058824, 1)
@@ -62,8 +62,11 @@ transform = Transform3D(1, 0, 0, 0, 0.9020888, 0.4315505, 0, -0.4315505, 0.90208
 [node name="UI" parent="." unique_id=1813090237 instance=ExtResource("9_r3n8w")]
 unique_name_in_owner = true
 
-[node name="EditQueue" parent="." unique_id=467082941 instance=ExtResource("10_d5h2t")]
+[node name="EditQueue" type="Timer" parent="." unique_id=467082941]
 unique_name_in_owner = true
+one_shot = true
+script = ExtResource("9_k2v7q")
+metadata/_custom_type_script = "uid://or4b1v4or022"
 
 [connection signal="auto_update_toggled" from="UI" to="EditQueue" method="set_auto_apply"]
 [connection signal="debounce_changed" from="UI" to="EditQueue" method="set_delay"]
@@ -79,3 +82,4 @@ unique_name_in_owner = true
 [connection signal="zoom_reset" from="UI" to="CameraPivot" method="reset_zoom"]
 [connection signal="applied" from="EditQueue" to="." method="_on_edit_queue_applied"]
 [connection signal="pending_changed" from="EditQueue" to="UI" method="set_edits_pending"]
+[connection signal="timeout" from="EditQueue" to="EditQueue" method="apply"]

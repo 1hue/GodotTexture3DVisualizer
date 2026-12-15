@@ -2,15 +2,13 @@
 # SPDX-License-Identifier: MIT
 
 class_name EditQueue
-extends Node
+extends Timer
 
 signal applied(changed: bool)
 signal pending_changed(pending: bool)
 
 @export_range(0.05, 2.0, 0.05, "suffix:s") var delay := 0.3
 @export var auto_apply := true
-
-@onready var debounce: Timer = %Debounce
 
 var pending: Dictionary[Array, Variant] = {}
 
@@ -20,7 +18,7 @@ func queue(resource: Resource, property: String, value: Variant, extra_delay := 
 	pending_changed.emit(true)
 
 	if auto_apply:
-		debounce.start(delay + extra_delay)
+		start(delay + extra_delay)
 
 
 func read(resource: Resource, property: String) -> Variant:
@@ -28,7 +26,7 @@ func read(resource: Resource, property: String) -> Variant:
 
 
 func apply() -> void:
-	debounce.stop()
+	stop()
 	var changed := false
 
 	for edit: Array in pending:
@@ -45,7 +43,7 @@ func apply() -> void:
 
 
 func clear() -> void:
-	debounce.stop()
+	stop()
 	pending.clear()
 	pending_changed.emit(false)
 

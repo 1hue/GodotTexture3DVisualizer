@@ -5,10 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://m2fech43nkph" path="res://demo/icons/reset.svg" id="3_p9w1e"]
 [ext_resource type="PackedScene" uid="uid://bisax1fxqarej" path="res://demo/help_button.tscn" id="4_b6t8r"]
 [ext_resource type="PackedScene" uid="uid://uqhntds256kw" path="res://demo/foldable_panel.tscn" id="5_j2h5v"]
+[ext_resource type="Script" uid="uid://cbmumda7tgabn" path="res://demo/fps_counter.gd" id="5_osayb"]
 [ext_resource type="PackedScene" uid="uid://f48td12e7gj6" path="res://demo/scene_settings.tscn" id="6_q8d4n"]
 [ext_resource type="PackedScene" uid="uid://dniq7dc630eps" path="res://demo/noise_texture_3d_settings.tscn" id="7_m3y6k"]
 [ext_resource type="PackedScene" uid="uid://gl6ksilnsb4c" path="res://demo/fast_noise_lite_settings.tscn" id="8_f1s9u"]
-[ext_resource type="PackedScene" uid="uid://ccuhu58msjtrv" path="res://demo/fps_counter.tscn" id="9_w5c2a"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_r7k2p"]
 
@@ -136,10 +136,14 @@ grow_vertical = 2
 size_flags_horizontal = 8
 mouse_filter = 2
 
-[node name="FpsCounter" parent="Margin/TopRight" unique_id=1901776809 instance=ExtResource("9_w5c2a")]
+[node name="FpsCounter" type="Label" parent="Margin/TopRight" unique_id=1843530581]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 8
+text = "0 FPS
+0 low"
+horizontal_alignment = 2
+script = ExtResource("5_osayb")
+metadata/_custom_type_script = "uid://cbmumda7tgabn"
 
 [node name="Scene" parent="Margin/TopRight" unique_id=254092820 node_paths=PackedStringArray("content") instance=ExtResource("5_j2h5v")]
 layout_mode = 2

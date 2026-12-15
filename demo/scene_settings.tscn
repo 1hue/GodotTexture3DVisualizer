@@ -178,6 +178,7 @@ allow_greater = true
 allow_lesser = true
 editable = false
 
+[connection signal="toggled" from="Animate" to="." method="_on_animate_toggled"]
 [connection signal="toggled" from="Update/AutoUpdate" to="." method="_on_auto_update_toggled"]
 [connection signal="value_changed" from="Update/DebounceField" to="." method="_on_debounce_value_changed"]
 [connection signal="item_selected" from="Shape/ShapeOption" to="." method="_on_shape_item_selected"]
@@ -186,7 +187,6 @@ editable = false
 [connection signal="value_changed" from="FieldOfView/FieldOfViewField" to="." method="_on_field_of_view_value_changed"]
 [connection signal="item_selected" from="AxisOrder/AxisOrderOption" to="." method="_on_axis_order_item_selected"]
 [connection signal="toggled" from="Wireframe" to="." method="_on_wireframe_toggled"]
-[connection signal="toggled" from="Animate" to="." method="_on_animate_toggled"]
 [connection signal="value_changed" from="Offset/OffsetValues/X" to="." method="_on_offset_value_changed" unbinds=1]
 [connection signal="value_changed" from="Offset/OffsetValues/Y" to="." method="_on_offset_value_changed" unbinds=1]
 [connection signal="value_changed" from="Offset/OffsetValues/Z" to="." method="_on_offset_value_changed" unbinds=1]
