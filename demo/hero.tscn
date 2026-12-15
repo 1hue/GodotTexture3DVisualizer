@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bh2lkuymxinm8"]
 
-[ext_resource type="Script" uid="uid://desvyjo6ktybc" path="res://demo/camera_orbit.gd" id="1_c6xj6"]
+[ext_resource type="Script" uid="uid://desvyjo6ktybc" path="res://demo/camera_rig.gd" id="1_c6xj6"]
 [ext_resource type="Shader" uid="uid://5pro0ijy13j4" path="res://addons/texture3d_visualizer/wireframe.gdshader" id="2_6bw2v"]
 [ext_resource type="Shader" uid="uid://bh4h4728r6bbu" path="res://addons/texture3d_visualizer/visualizer.gdshader" id="3_kem5a"]
 [ext_resource type="NoiseTexture3D" uid="uid://cd77sbvhmb5li" path="res://addons/texture3d_visualizer/resources/perlin_noise_3d.tres" id="4_gxmxl"]

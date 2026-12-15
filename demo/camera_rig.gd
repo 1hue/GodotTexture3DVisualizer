@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 1hue
 # SPDX-License-Identifier: MIT
 
-class_name CameraOrbit
+class_name CameraRig
 extends Node3D
 
 const SENSITIVITY := 0.01
@@ -12,11 +12,12 @@ const MAX_PITCH := deg_to_rad(80.0)
 const ZOOM_STEP := 0.9
 const MAX_ZOOM := 10.0
 
+@export var is_paused := false
+
 @onready var camera: Camera3D = $Camera3D
 @onready var camera_offset: Vector3 = camera.position
 
 var is_dragging := false
-var is_paused := false
 var yaw := 0.0
 var pitch := 0.0
 var target_yaw := 0.0

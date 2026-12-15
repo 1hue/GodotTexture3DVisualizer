@@ -14,7 +14,7 @@ const DRIFT_SPEED := 0.1
 @export var mesh_sizes: PackedVector3Array
 
 @onready var mesh: MeshInstance3D = %Texture3DVisualizer
-@onready var camera_pivot: CameraOrbit = %CameraPivot
+@onready var camera_rig: CameraRig = %CameraRig
 @onready var ui: UI = %UI
 @onready var edit_queue: EditQueue = %EditQueue
 
@@ -113,7 +113,7 @@ func set_wireframe(enabled: bool) -> void:
 
 
 func set_rotation_paused(paused: bool) -> void:
-	camera_pivot.is_paused = paused
+	camera_rig.is_paused = paused
 
 
 func _on_edit_queue_applied(changed: bool) -> void:

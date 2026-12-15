@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cr3hhwplxc130" path="res://demo/main.gd" id="1_h2yge"]
 [ext_resource type="Shader" uid="uid://bh4h4728r6bbu" path="res://addons/texture3d_visualizer/visualizer.gdshader" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://desvyjo6ktybc" path="res://demo/camera_orbit.gd" id="2_og208"]
+[ext_resource type="PackedScene" uid="uid://r1w7t7yvxju7" path="res://demo/camera_rig.tscn" id="2_au1l0"]
 [ext_resource type="Material" uid="uid://wdu5t7jxdsp6" path="res://addons/texture3d_visualizer/resources/wireframe_material.tres" id="4_f8mb2"]
 [ext_resource type="NoiseTexture3D" uid="uid://ck8aoq1w5jbm5" path="res://addons/texture3d_visualizer/resources/cellular_noise_3d.tres" id="4_wrxtx"]
 [ext_resource type="BoxMesh" uid="uid://bx0uxo031ovt1" path="res://addons/texture3d_visualizer/resources/box_mesh.tres" id="5_f8mb2"]
@@ -41,6 +41,9 @@ mesh_sizes = PackedVector3Array(5, 5, 5, 5, 1, 2.5)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1307967352]
 environment = SubResource("Environment_h2yge")
 
+[node name="CameraRig" parent="." unique_id=574430712 instance=ExtResource("2_au1l0")]
+unique_name_in_owner = true
+
 [node name="Texture3DVisualizer" type="MeshInstance3D" parent="." unique_id=378023004]
 unique_name_in_owner = true
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
@@ -50,14 +53,6 @@ cast_shadow = 0
 mesh = ExtResource("5_f8mb2")
 script = ExtResource("5_ykfgg")
 metadata/_custom_type_script = "uid://brrj5rwdl44ey"
-
-[node name="CameraPivot" type="Node3D" parent="." unique_id=305971898]
-unique_name_in_owner = true
-transform = Transform3D(-0.28523794, 0, -0.9583838, 0, 1, 0, 0.9583838, 0, -0.28523794, 0, 0, 0)
-script = ExtResource("2_og208")
-
-[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1351834460]
-transform = Transform3D(1, 0, 0, 0, 0.9020888, 0.4315505, 0, -0.4315505, 0.9020888, 0, 4.7670045, 9.937099)
 
 [node name="UI" parent="." unique_id=1813090237 instance=ExtResource("9_r3n8w")]
 unique_name_in_owner = true
@@ -71,7 +66,6 @@ metadata/_custom_type_script = "uid://or4b1v4or022"
 [connection signal="auto_update_toggled" from="UI" to="EditQueue" method="set_auto_apply"]
 [connection signal="debounce_changed" from="UI" to="EditQueue" method="set_delay"]
 [connection signal="edited" from="UI" to="EditQueue" method="queue"]
-[connection signal="fov_changed" from="UI" to="CameraPivot/Camera3D" method="set_fov"]
 [connection signal="preset_selected" from="UI" to="." method="apply_preset"]
 [connection signal="resolution_selected" from="UI" to="." method="set_resolution"]
 [connection signal="rotation_paused" from="UI" to="." method="set_rotation_paused"]
@@ -79,7 +73,6 @@ metadata/_custom_type_script = "uid://or4b1v4or022"
 [connection signal="uniform_changed" from="UI" to="." method="set_uniform"]
 [connection signal="update_requested" from="UI" to="EditQueue" method="apply"]
 [connection signal="wireframe_toggled" from="UI" to="." method="set_wireframe"]
-[connection signal="zoom_reset" from="UI" to="CameraPivot" method="reset_zoom"]
 [connection signal="applied" from="EditQueue" to="." method="_on_edit_queue_applied"]
 [connection signal="pending_changed" from="EditQueue" to="UI" method="set_edits_pending"]
 [connection signal="timeout" from="EditQueue" to="EditQueue" method="apply"]
